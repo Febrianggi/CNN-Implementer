@@ -10,7 +10,6 @@ const L={
   effErr:"EfficientNetV2B0 could not be loaded. Check your connection, then choose an image again to retry.",
   effNote:a=>`Class prediction only, no feature maps. The model runs in your browser with 16-bit weights; its predictions match the Python results on ${a}% of the test images.`,
   loading:"Loading…", runErr:"The results for this model could not be loaded. Select that model again to retry.",
-  expErr:"The training results could not be loaded. Reload the page to try again.",
   noB:"None",
   aLine:(lab,acc)=>`<b>${lab}</b>: test accuracy <b>${acc}</b>.`,
   bLine:(lab,acc)=>` Comparison <b>${lab}</b>: <b>${acc}</b>.`,

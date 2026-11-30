@@ -244,7 +244,7 @@ def main():
             "runs": runs, "planned": planned(runs),
         }
         (ROOT / "dashboard" / "data" / ds / "experiments.json").write_text(encoding="utf-8", newline="\n", data=json.dumps(index, separators=(",", ":")))
-        summarize(ds, [r for r in runs], rows)
+        summarize(ds, runs, rows)
         print(f"{ds}: {len(runs)} runs exported, {len(index['planned'])} planned runs without artifacts")
     with open(ROOT / "results" / "controlled_summary.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")

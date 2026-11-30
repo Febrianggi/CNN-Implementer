@@ -7,7 +7,6 @@
 #inPanel .strip{margin-top:0}
 .in-prep{border-left:1px solid var(--line);padding-left:24px}
 .in-prep #labExNote{margin-top:0}
-.pv{max-height:230px}
 .imp,.ev,.gal{padding:18px;min-width:0}
 .ev,.gal{margin-top:16px}
 .gal h3{font-size:16px}
@@ -32,11 +31,10 @@
 .ctl{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);min-width:0}
 .ctl select{color:var(--ink);max-width:100%}
 .prep .ctl{flex-direction:row;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
-.check.sm{font-size:12px;color:var(--muted)}
 .prev2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
 .prev2 figure{margin:0}
 .prev2 figcaption{font-size:12px;color:var(--muted);margin-bottom:6px}
-.pv{position:relative;background:var(--sunken);border-radius:var(--r-tile);aspect-ratio:1;display:grid;place-items:center;overflow:hidden}
+.pv{position:relative;background:var(--sunken);border-radius:var(--r-tile);aspect-ratio:1;max-height:230px;display:grid;place-items:center;overflow:hidden}
 .pv canvas{max-width:100%;max-height:100%;display:block}
 #labInput{width:70%;height:auto;aspect-ratio:1}
 canvas.pix,img.pix{image-rendering:pixelated}
@@ -49,7 +47,6 @@ canvas.pix,img.pix{image-rendering:pixelated}
 .tbl th,.tbl td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
 .tbl thead th{font-weight:500;color:var(--muted);font-size:12px}
 .tbl td small{color:var(--muted);margin-left:4px}
-.tbl tr.sel th,.tbl tr.sel td{background:var(--accent-soft)}
 .imp-bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .imp-bar .lab-acts{margin-top:0}
 .rep{background:var(--sunken);border-radius:var(--r-tile);padding:10px 14px;font-size:13px;margin-top:12px}

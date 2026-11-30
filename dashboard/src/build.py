@@ -32,7 +32,7 @@ P = [
 ('<span>Analisis Data Citra</span>', '<span>Image Data Analysis</span>'),
 ('aria-label="Bagian halaman"', 'aria-label="Page sections"'),
 ('href="index.html" lang="en" hreflang="en"', 'href="index.id.html" lang="id" hreflang="id"'),
-('<span>English</span><b class="lang-short">EN</b>', '<span>Bahasa Indonesia</span><b class="lang-short">ID</b>'),
+('<span>English</span></a>', '<span>Bahasa Indonesia</span></a>'),
 ('Memuat data uji dan hasil training…', 'Loading test data and training results…'),
 ('Bagaimana CNN membaca gambar 32 × 32', 'How a CNN reads a 32 × 32 image'),
 ('aria-label="Channel yang ditampilkan"', 'aria-label="Channels shown"'),
@@ -57,8 +57,6 @@ P = [
 ('content:" (asli)"', 'content:" (true)"'),
 ('const LANG="id";', 'const LANG="en";'),
 ('"Periksa contoh "+', '"Inspect example "+'),
-('"Unggahan "+(it.i+1)', '"Upload "+(it.i+1)'),
-('"Periksa gambar unggahan "+', '"Inspect uploaded image "+'),
 ("</svg>Unggah';", "</svg>Upload';"),
 ('"Unggah gambar sendiri"', '"Upload your own image"'),
 ('["merah","hijau","biru"]', '["red","green","blue"]'),
@@ -84,7 +82,7 @@ P = [
 ('"Cocok"', '"Match"'),
 ('"Akurasi validasi"', '"Validation accuracy"'),
 ('"Loss validasi"', '"Validation loss"'),
-('"Data model gagal dimuat. Muat ulang halaman; kalau masih gagal, berkas data tidak ikut terunggah."', '"Model data could not be loaded. Reload the page. If it still fails, the data files are missing next to this page, or the page was opened as a local file instead of through a web server."'),
+('"Data model gagal dimuat. Muat ulang halaman. Kalau masih gagal, berkas data tidak ada di samping halaman ini, atau halaman dibuka langsung sebagai berkas lokal, bukan lewat web server."', '"Model data could not be loaded. Reload the page. If it still fails, the data files are missing next to this page, or the page was opened as a local file instead of through a web server."'),
 ('<title>CNN Explorer: dataset dan optimizer</title>', '<title>CNN Explorer: datasets and optimizers</title>'),
 ('["abu-abu"]', '["gray"]'),
 ('["Abu-abu"]', '["Gray"]'),
@@ -107,7 +105,6 @@ P = [
 ('<h2>Peringkat akurasi uji</h2>', '<h2>Test accuracy ranking</h2>'),
 ('aria-label="Peringkat akurasi uji"', 'aria-label="Test accuracy ranking"'),
 ('>Bandingkan dengan<', '>Compare with<'),
-('id="lblStatus">Status<', 'id="lblStatus">Status<'),
 ('id="lblAgree">Kedua model<', 'id="lblAgree">Both models<'),
 ('>Hanya terpilih benar<', '>Only selected right<'),
 ('>Hanya pembanding benar<', '>Only comparison right<'),
@@ -134,7 +131,6 @@ def build():
     src = lambda n: (HERE / n).read_text(encoding="utf-8")
     ID = (src("head.html") + "<style>" + src("base.css") + src("lab.css") + "</style>\n"
           + src("body.html") + "\n<script>\n" + src("app.js") + src("lab.js") + "</script>\n</body>\n</html>\n")
-    ID = ID.replace("/*L:ID*/", "").replace("/*L:END*/", "") if False else ID
     missing = [old for old, new in P if old not in ID]
     assert not missing, "not found:\n" + "\n".join(m[:90] for m in missing)
     # strings of the run-based sections live in one object; swap it whole for the English one
@@ -150,10 +146,7 @@ def build():
     EN = EN[:start] + en_lab + EN[end:]
     for old, new in sorted(P, key=lambda p: -len(p[0])):
         EN = EN.replace(old, new)
-    # ID page: clearer error for opening as a local file, same as EN
-    ID = ID.replace('"Data model gagal dimuat. Muat ulang halaman; kalau masih gagal, berkas data tidak ikut terunggah."',
-                    '"Data model gagal dimuat. Muat ulang halaman. Kalau masih gagal, berkas data tidak ada di samping halaman ini, atau halaman dibuka langsung sebagai berkas lokal, bukan lewat web server."')
-    words = r"\b(dan|yang|dari|untuk|gambar|citra|cocok|bobot|kelas|memuat|klik|tidak|dengan|hasil|pilih|akurasi|keyakinan|asli|prediksi|unggah|detail\b)"
+    words = r"\b(dan|yang|dari|untuk|gambar|citra|cocok|bobot|kelas|memuat|klik|tidak|dengan|hasil|pilih|akurasi|keyakinan|asli|prediksi|unggah|detail)\b"
     left = sorted({m.group(0) for m in re.finditer(words, EN, flags=re.I)})
     print("Indonesian-looking words left on the EN page:", left)
     assert "\u2014" not in EN and "\u2014" not in ID, "em dash in page text"

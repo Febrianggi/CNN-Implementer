@@ -6,7 +6,7 @@ const DSC = {};               // dataset key -> {D, atlasCtx}
 const WCACHE = {};            // "<dataset>/<model>-<slug>" -> weights
 /* One selection drives the whole page: dataset (S.ds) -> model (S.model) -> optimizer (S.opt).
    MLP and CNN run in the browser; EfficientNetV2B0 results come from exported predictions. */
-const S = {ds:"cifar10", model:"cnn", opt:"adam", inv:true, cur:null, chMode:"top", sel:null, status:"all", agree:"all", cls:-1, pred:null, sort:"hi", shown:24, uploads:[], cmpAll:false, cmpB:""};
+const S = {ds:"cifar10", model:"cnn", opt:"adam", cur:null, chMode:"top", sel:null, status:"all", agree:"all", cls:-1, pred:null, sort:"hi", shown:24, cmpAll:false, cmpB:""};
 const wk = (slug,ds=S.ds,model=S.model)=>ds+"/"+model+"-"+slug;
 const $ = s=>document.querySelector(s);
 const nf = (v,d=0)=>v.toLocaleString(LOCALE,{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -115,30 +115,19 @@ function tilePixels(k){const {H:s,C}=G(),c=k%D.cols,r=Math.floor(k/D.cols),im=at
 function drawTile(cv,k){const s=G().H;cv.width=s;cv.height=s;const c=k%D.cols,r=Math.floor(k/D.cols);cv.getContext("2d").drawImage(atlasCtx.canvas,c*s,r*s,s,s,0,0,s,s);}
 function drawPx(cv,px){const {H:s,C}=G();cv.width=s;cv.height=s;const ctx=cv.getContext("2d"),im=ctx.createImageData(s,s);
   for(let i=0;i<s*s;i++){const r=px[i*C],g=px[i*C+(C>1?1:0)],b=px[i*C+(C>1?2:0)];im.data.set([r*255,g*255,b*255,255],i*4);}ctx.putImageData(im,0,0);}
-/* an upload keeps its 96 × 96 center crop; the model input is derived from it for the current dataset */
-function uploadPx(u){if(u.px&&u.ds===S.ds)return u.px;   // sent from the image lab, already preprocessed
-  const {H:s,C}=G(),cv=document.createElement("canvas");cv.width=s;cv.height=s;const ctx=cv.getContext("2d");
-  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.drawImage(u.src,0,0,s,s);
-  const d=ctx.getImageData(0,0,s,s).data,px=new Float32Array(s*s*C);
-  for(let i=0;i<s*s;i++){if(C===3){for(let c=0;c<3;c++)px[i*3+c]=d[i*4+c]/255;}
-    else{const y=(0.299*d[i*4]+0.587*d[i*4+1]+0.114*d[i*4+2])/255;px[i]=S.inv?1-y:y;}}
-  return px;}
-function curPx(){return S.cur.kind==="g"?tilePixels(S.cur.k):S.cur.kind==="x"?S.cur.px:uploadPx(S.uploads[S.cur.i]);}   // "x": drawing, file or imported image from the input panel
+function curPx(){return S.cur.kind==="g"?tilePixels(S.cur.k):S.cur.px;}   // "x": drawing, file or imported image from the input panel
 
 /* ---------- strip ---------- */
 function buildStrip(){const st=$("#strip");st.innerHTML="";
-  const items=[...D.demo.map(k=>({kind:"g",k})),...S.uploads.map((u,i)=>({kind:"u",i}))];
-  items.forEach(it=>{const b=document.createElement("button");b.type="button";b.className="thumb";
+  D.demo.map(k=>({kind:"g",k})).forEach(it=>{const b=document.createElement("button");b.type="button";b.className="thumb";
     const cv=document.createElement("canvas"),sp=document.createElement("span");
-    if(it.kind==="g"){drawTile(cv,it.k);sp.textContent=CLS[D.pool[it.k].t];b.setAttribute("aria-label","Periksa contoh "+CLS[D.pool[it.k].t]);}
-    else{drawPx(cv,uploadPx(S.uploads[it.i]));sp.textContent="Unggahan "+(it.i+1);b.setAttribute("aria-label","Periksa gambar unggahan "+(it.i+1));}
-    const on=S.cur&&S.cur.kind===it.kind&&(it.kind==="g"?S.cur.k===it.k:S.cur.i===it.i);
+    drawTile(cv,it.k);sp.textContent=CLS[D.pool[it.k].t];b.setAttribute("aria-label","Periksa contoh "+CLS[D.pool[it.k].t]);
+    const on=S.cur&&S.cur.kind==="g"&&S.cur.k===it.k;
     b.setAttribute("aria-pressed",on?"true":"false");b.append(cv,sp);b.onclick=()=>select(it);st.append(b);});
   const up=document.createElement("button");up.type="button";up.className="upload";
   up.innerHTML='<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M11 4v14M4 11h14"/></svg>Unggah';
   up.setAttribute("aria-label","Unggah gambar sendiri");up.onclick=()=>{labMode("file");$("#labFileIn").click();};
   st.append(up);}
-function handleFile(f){labFile(f);}
 
 /* ---------- flow ---------- */
 let flowState=null;
@@ -418,8 +407,7 @@ async function renderGallery(){const sum=$("#summary"),g=$("#grid");
   sum.innerHTML=txt;const cp=$("#clrPred");if(cp)cp.onclick=()=>{S.pred=null;renderGallery();};
   g.innerHTML="";
   if(!rows.length){g.innerHTML=`<div class="empty" style="grid-column:1/-1">${L.empty}</div>`;$("#more").innerHTML="";return;}
-  const live=true;
-  rows.slice(0,S.shown).forEach(it=>{const ok=it.t===it.p,el=document.createElement(live?"button":"div");if(live)el.type="button";el.className="card";
+  rows.slice(0,S.shown).forEach(it=>{const ok=it.t===it.p,el=document.createElement("button");el.type="button";el.className="card";
     let lab=L.cardLab(ok,CLS[it.t],CLS[it.p],pct(it.c));
     el.innerHTML=`<span class="tab ${ok?"ok":"bad"}">${ok?L.ok:L.bad}</span>`;
     const cv=document.createElement("canvas");drawTile(cv,it.k);el.append(cv);
@@ -429,7 +417,7 @@ async function renderGallery(){const sum=$("#summary"),g=$("#grid");
       el.insertAdjacentHTML("beforeend",`<div class="vs"><span>${L.cmpL}:</span><strong style="color:var(--ink);font-weight:500">${CLS[it.q]}</strong><span class="tab ${ok2?"ok":"bad"}">${ok2?L.okShort:L.badShort}</span></div>`);
       lab+=L.cardLabB(CLS[it.q]);}
     el.insertAdjacentHTML("beforeend",`<span class="sid">${L.id(it.id)}</span>`);
-    if(live){el.setAttribute("aria-label",lab+". "+L.id(it.id)+L.cardOpen);el.onclick=()=>{select({kind:"g",k:it.k});document.getElementById("alur").scrollIntoView();};}
+    el.setAttribute("aria-label",lab+". "+L.id(it.id)+L.cardOpen);el.onclick=()=>{select({kind:"g",k:it.k});document.getElementById("alur").scrollIntoView();};
     g.append(el);});
   $("#more").innerHTML=rows.length>S.shown?`<button class="btn" type="button" id="moreBtn">${L.more(Math.min(24,rows.length-S.shown))}</button>`:"";
   const mb=$("#moreBtn");if(mb)mb.onclick=()=>{S.shown+=24;renderGallery();};}
@@ -448,7 +436,6 @@ function showInGallery(cls,pred){S.cls=cls;S.pred=pred;S.status=pred==null?"all"
   effErr:"EfficientNetV2B0 gagal dimuat. Periksa koneksi, lalu pilih gambar lagi untuk mencoba ulang.",
   effNote:a=>`Hanya prediksi kelas, tanpa feature map. Model berjalan di browser dengan bobot 16-bit; prediksinya sama dengan hasil Python pada ${a}% citra uji.`,
   loading:"Memuat…", runErr:"Hasil model ini gagal dimuat. Pilih model itu sekali lagi untuk mencoba ulang.",
-  expErr:"Daftar hasil training gagal dimuat. Muat ulang halaman untuk mencoba lagi.",
   noB:"Tidak ada",
   aLine:(lab,acc)=>`<b>${lab}</b>: akurasi uji <b>${acc}</b>.`,
   bLine:(lab,acc)=>` Pembanding <b>${lab}</b>: <b>${acc}</b>.`,
@@ -475,7 +462,7 @@ function showInGallery(cls,pred){S.cls=cls;S.pred=pred;S.status=pred==null?"all"
 };/*L:END*/
 
 /* ---------- charts ---------- */
-function lineChart(series,title,key,w=420,h=210,opt={}){
+function lineChart(series,title,w=420,h=210,opt={}){
   const n=opt.n||Math.max(...series.map(s=>s.v.length)),all=series.flatMap(s=>s.v).filter(v=>v!=null&&isFinite(v));
   const lo=Math.min(...all),hi=Math.max(...all),pad=(hi-lo)*.08||.05,y0=lo>=0?Math.max(0,lo-pad):lo-pad,y1=lo>=0&&hi<=1?Math.min(1,hi+pad):hi+pad;
   const l=38,b=22,X=i=>l+(n>1?i*(w-l-10)/(n-1):(w-l-10)/2),Y=v=>14+(h-b-14)*(1-(v-y0)/(y1-y0));
@@ -492,7 +479,6 @@ function lineChart(series,title,key,w=420,h=210,opt={}){
   return s+"</svg>";}
 
 /* ---------- model detail: curves, per-class accuracy, confusion matrix, optimizer summary, model comparison ---------- */
-const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
 function bestVal(h){const v=h.val_accuracy,m=Math.max(...v);return [m,v.indexOf(m)+1];}
 /* the epoch whose weights were tested: the last one for the sweep, the chosen checkpoint for EfficientNet */
 const usedEpoch=e=>e.best||e.hist.accuracy.length;
@@ -507,7 +493,7 @@ async function renderDetail(){const e=curE(),seq=++detSeq,ds=S.ds,lab=label(e);
   if(seq!==detSeq||ds!==S.ds)return;
   const h=e.hist,acc=css("--accent"),o={best:e.best,warm:e.warm,n:h.accuracy.length};
   const pair=(a,b)=>[{v:h[a],color:acc,solid:true,sel:true,label:L.trainL},{v:h[b],color:acc,dash:true,solid:true,dot:true,label:L.valL}];
-  $("#runCurves").innerHTML=lineChart(pair("accuracy","val_accuracy"),L.accT,"",420,210,o)+lineChart(pair("loss","val_loss"),L.lossT,"",420,210,o);
+  $("#runCurves").innerHTML=lineChart(pair("accuracy","val_accuracy"),L.accT,420,210,o)+lineChart(pair("loss","val_loss"),L.lossT,420,210,o);
   renderClassPanels(R);renderOptSummary(es);renderCurves(es);await renderMvc();}
 function renderClassPanels(R){const pc=$("#pcls");pc.innerHTML="";
   R.cm.forEach((row,i)=>{const a=row[i]/row.reduce((x,y)=>x+y,0),b=document.createElement("button");b.type="button";
@@ -534,7 +520,7 @@ function renderOptSummary(es){const n=E().length,sorted=[...es].sort((a,b)=>b.ac
   $("#optNote").textContent=(eff?L.optNoteEff:L.optNoteHist)+(eff&&a&&w&&sameHist(a,w)?L.adamwSame:"");}
 function renderCurves(es){const acc=css("--accent"),grey=css("--link"),warm=es[0].warm,n=Math.max(...es.map(x=>x.hist.accuracy.length));
   const ser=k=>es.map(x=>({v:x.hist[k],sel:x.opt===S.opt,color:x.opt===S.opt?acc:grey,dash:x.model==="effnet"&&x.opt==="adamw",label:x.opt===S.opt?x.name:""}));
-  $("#curves").innerHTML=lineChart(ser("val_accuracy"),L.valAccT,"",420,210,{warm,n})+lineChart(ser("val_loss"),L.valLossT,"",420,210,{warm,n});
+  $("#curves").innerHTML=lineChart(ser("val_accuracy"),L.valAccT,420,210,{warm,n})+lineChart(ser("val_loss"),L.valLossT,420,210,{warm,n});
   const ok=$("#okey");ok.innerHTML="";
   es.forEach(x=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed",x.opt===S.opt?"true":"false");
     b.innerHTML=`<i></i>${x.name}`;b.onclick=()=>setPick(S.model,x.opt);ok.append(b);});}
@@ -558,7 +544,6 @@ const detailObs=new IntersectionObserver((es,ob)=>{if(es.some(e=>e.isIntersectin
 
 /* ---------- dataset control ---------- */
 const DSLIST=[{key:"cifar10"},{key:"fashion"}];
-function syncDS(){}
 let dsSeq=0;
 async function setDataset(ds){if(ds===S.ds)return;const seq=++dsSeq,m=$("#optMsg");m.classList.remove("err");
   const title=ds==="fashion"?"Fashion-MNIST":"CIFAR-10";
@@ -572,7 +557,7 @@ async function setDataset(ds){if(ds===S.ds)return;const seq=++dsSeq,m=$("#optMsg
   S.cls=-1;S.pred=null;S.shown=24;S.sel=null;$("#detail").hidden=true;
   if(S.cmpB&&!E().some(e=>e.id===S.cmpB))S.cmpB="";
   $("#flowWrap").classList.remove("busy");m.textContent="";
-  buildClassChips();syncFilters();syncDS();
+  buildClassChips();syncFilters();
   if(S.cmpAll){S.cmpAll=false;resetCompare();}
   labOnDataset();S.cur=null;
   await setPick(S.model,S.opt);
@@ -632,7 +617,7 @@ let rz;new ResizeObserver(()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame
 /* drag and drop an image anywhere on the page: it opens in the network flow of the selected model */
 let dragDepth=0;
 const hasFiles=ev=>ev.dataTransfer&&[...ev.dataTransfer.types].includes("Files");
-function setDropping(on){document.body.classList.toggle("dropping",on);$("#dropZone").hidden=!on;}
+function setDropping(on){$("#dropZone").hidden=!on;}
 document.addEventListener("dragenter",ev=>{if(!hasFiles(ev))return;ev.preventDefault();dragDepth++;setDropping(true);});
 document.addEventListener("dragover",ev=>{if(!hasFiles(ev))return;ev.preventDefault();ev.dataTransfer.dropEffect="copy";});
 document.addEventListener("dragleave",ev=>{if(!hasFiles(ev))return;dragDepth=Math.max(0,dragDepth-1);if(!dragDepth)setDropping(false);});
@@ -653,9 +638,9 @@ document.addEventListener("drop",ev=>{if(!hasFiles(ev))return;ev.preventDefault(
     if(!curE()){S.model="cnn";S.opt="adam";}
     if(S.model!=="effnet")await loadW(S.opt,d);
     try{const r=await fetch("data/summary.json");if(r.ok)SUMMARY=await r.json();}catch(e){}
-  }catch(e){const b=$("#boot");b.classList.add("err");b.textContent="Data model gagal dimuat. Muat ulang halaman; kalau masih gagal, berkas data tidak ikut terunggah.";return;}
+  }catch(e){const b=$("#boot");b.classList.add("err");b.textContent="Data model gagal dimuat. Muat ulang halaman. Kalau masih gagal, berkas data tidak ada di samping halaman ini, atau halaman dibuka langsung sebagai berkas lokal, bukan lewat web server.";return;}
   $("#boot").remove();SECS.forEach(id=>{$("#"+id).hidden=false;});
-  buildFilters();syncDS();
+  buildFilters();
   labInit();
   await setPick(S.model,S.opt);
   syncNav();

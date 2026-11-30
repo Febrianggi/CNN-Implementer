@@ -107,7 +107,8 @@ def main():
         for name in OPTIMIZERS:
             file = f"{model_key}-{slug(name)}"
             model = keras.models.load_model(models_dir / f"{file}.keras")
-            hist = json.load(open(models_dir / f"{file}.history.json"))
+            with open(models_dir / f"{file}.history.json", encoding="utf-8") as f:
+                hist = json.load(f)
             params = model.count_params()
             # Every layer with weights, in order: conv layers for the CNN, dense layers for both.
             weights = []
@@ -130,8 +131,8 @@ def main():
             if model_key == "cnn":
                 pool_ok += pp.argmax(1) == yte[pool]
 
-            json.dump({"layers": weights, "ref": pp[:4].round(6).tolist()},
-                      open(out / f"w-{file}.json", "w"), separators=(",", ":"))
+            with open(out / f"w-{file}.json", "w", encoding="utf-8") as f:
+                json.dump({"layers": weights, "ref": pp[:4].round(6).tolist()}, f, separators=(",", ":"))
             opts.append({"name": name, "slug": slug(name),
                          "acc": round(float((pred == yte).mean()), 4), "loss": round(loss, 4),
                          "time": hist["time"], "hist": hist["hist"], "cm": cm.tolist(),
@@ -150,14 +151,20 @@ def main():
             "atlas": "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode(), "cols": cols,
             "pool": [{"i": int(i), "t": int(yte[i])} for i in pool], "demo": demo,
             "meta": {slug(n): META[n] for n in OPTIMIZERS}, "models": models}
-    json.dump(data, open(out / "data.json", "w"), separators=(",", ":"))
+    with open(out / "data.json", "w", encoding="utf-8") as f:
+        json.dump(data, f, separators=(",", ":"))
 
     summary_path = ROOT / "dashboard" / "data" / "summary.json"
-    summary = json.load(open(summary_path)) if summary_path.exists() else {}
+    if summary_path.exists():
+        with open(summary_path, encoding="utf-8") as f:
+            summary = json.load(f)
+    else:
+        summary = {}
     summary[args.dataset] = {"title": info["title"], "shape": list(info["shape"]),
                              **{m: {"params": v["params"], "acc": {o["slug"]: o["acc"] for o in v["opts"]}}
                                 for m, v in models.items()}}
-    json.dump(dict(sorted(summary.items())), open(summary_path, "w"), indent=1)
+    with open(summary_path, "w", encoding="utf-8") as f:
+        json.dump(dict(sorted(summary.items())), f, indent=1)
     print(f"wrote {out} and {summary_path}")
 
 

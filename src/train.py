@@ -185,10 +185,11 @@ def main():
 
             file = f"{model_key}-{slug(name)}"
             save_weights_only(model, builders[model_key](shape), models_dir / f"{file}.keras")
-            json.dump({"model": model_key, "name": name, "params": model.count_params(), "time": round(seconds, 1),
-                       "test_accuracy": round(float(test_acc), 4), "test_loss": round(float(test_loss), 4),
-                       "hist": {k: [round(float(v), 4) for v in vs] for k, vs in hist.history.items()}},
-                      open(models_dir / f"{file}.history.json", "w"), indent=1)
+            with open(models_dir / f"{file}.history.json", "w", encoding="utf-8") as f:
+                json.dump({"model": model_key, "name": name, "params": model.count_params(), "time": round(seconds, 1),
+                           "test_accuracy": round(float(test_acc), 4), "test_loss": round(float(test_loss), 4),
+                           "hist": {k: [round(float(v), 4) for v in vs] for k, vs in hist.history.items()}},
+                          f, indent=1)
             rows.append({"dataset": DATASETS[args.dataset]["title"], "model": model_key.upper(),
                          "optimizer": name, "params": model.count_params(),
                          "test_accuracy": round(float(test_acc), 4), "test_loss": round(float(test_loss), 4),
