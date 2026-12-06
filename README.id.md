@@ -291,8 +291,12 @@ Sitasi:
 │   └── model_comparison.ipynb  MLP vs CNN vs EfficientNetV2B0, eksperimen terkontrol di Colab
 ├── results/                    tabel hasil (historis dan terkontrol) dan riwayat training
 ├── docs/screenshots/           gambar untuk README ini
+├── CHANGELOG.md                riwayat perubahan per commit (English)
+├── CHANGELOG.id.md             riwayat perubahan per commit (Bahasa Indonesia)
 └── requirements.txt
 ```
+
+Lihat [`CHANGELOG.id.md`](CHANGELOG.id.md) ([English](CHANGELOG.md)) untuk riwayat perubahan per commit.
 
 ## Menjalankan sendiri
 

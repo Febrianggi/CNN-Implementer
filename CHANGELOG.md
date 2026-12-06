@@ -1,0 +1,775 @@
+# Changelog
+
+**English** · [Bahasa Indonesia](CHANGELOG.id.md)
+
+Commit-by-commit change history and modified files in this repository (newest first).
+
+Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
+
+## `586bffd` · 2026-11-30 — Remove dead dashboard code and CSS, fix build regex and file handles
+
+- **Summary:** Cleaned up unused JavaScript and CSS in `dashboard/src/`, fixed regex and file-handle handling in `dashboard/src/build.py`, synced English/Indonesian strings, and rebuilt `dashboard/index.html` and `dashboard/index.id.html`.
+- **Changed files (12):**
+  - `M` `dashboard/index.html`
+  - `M` `dashboard/index.id.html`
+  - `M` `dashboard/src/app.js`
+  - `M` `dashboard/src/base.css`
+  - `M` `dashboard/src/body.html`
+  - `M` `dashboard/src/build.py`
+  - `M` `dashboard/src/lab.css`
+  - `M` `dashboard/src/strings_en.js`
+  - `M` `notebooks/model_comparison.ipynb`
+  - `M` `src/export_dashboard.py`
+  - `M` `src/export_experiments.py`
+  - `M` `src/train.py`
+
+## `cb2969c` · 2026-11-26 — Add key findings summary near top of bilingual README
+
+- **Summary:** Updated `README.md` and `README.id.md` to highlight the main experimental findings near the top of the documentation.
+- **Changed files (2):**
+  - `M` `README.id.md`
+  - `M` `README.md`
+
+## `7a987dd` · 2026-11-20 — Add image input and custom dataset evaluation
+
+- **Summary:** Added custom image upload and dataset evaluation features (`dashboard/src/lab.js`, `dashboard/src/app.js`, `dashboard/src/body.html`), updated `build.py` and translation strings, added CIFAR-10 JPG mapping and documentation screenshots, and updated both READMEs.
+- **Changed files (17):**
+  - `M` `.gitignore`
+  - `M` `README.id.md`
+  - `M` `README.md`
+  - `M` `dashboard/index.html`
+  - `M` `dashboard/index.id.html`
+  - `M` `dashboard/src/app.js`
+  - `M` `dashboard/src/body.html`
+  - `M` `dashboard/src/build.py`
+  - `A` `dashboard/src/lab.css`
+  - `A` `dashboard/src/lab.js`
+  - `A` `dashboard/src/strings_lab_en.js`
+  - `A` `docs/screenshots/en/evaluation.png`
+  - `A` `docs/screenshots/en/lab.png`
+  - `M` `docs/screenshots/en/mlp.png`
+  - `A` `docs/screenshots/id/evaluation.png`
+  - `A` `docs/screenshots/id/lab.png`
+  - `M` `docs/screenshots/id/mlp.png`
+
+## `9343df9` · 2026-11-19 — Drop unused dashboard run files
+
+- **Summary:** Removed unused Fashion-MNIST EfficientNet seed 2/3 run JSON files and updated `experiments.json` indexes for both datasets.
+- **Changed files (10):**
+  - `M` `dashboard/data/cifar10/experiments.json`
+  - `M` `dashboard/data/fashion/experiments.json`
+  - `D` `dashboard/data/fashion/runs/budget__effnet-adam__s2.json`
+  - `D` `dashboard/data/fashion/runs/budget__effnet-adam__s3.json`
+  - `D` `dashboard/data/fashion/runs/budget__effnet-adamw__s2.json`
+  - `D` `dashboard/data/fashion/runs/budget__effnet-adamw__s3.json`
+  - `D` `dashboard/data/fashion/runs/budget__effnet-nadam__s2.json`
+  - `D` `dashboard/data/fashion/runs/budget__effnet-nadam__s3.json`
+  - `M` `src/check_experiments.py`
+  - `M` `src/export_experiments.py`
+
+## `e774694` · 2026-11-19 — Classify images with EfficientNetV2B0 in the browser
+
+- **Summary:** Exported EfficientNetV2B0 ONNX models (`effnet-adam.onnx`, `effnet-nadam.onnx`) for CIFAR-10 and Fashion-MNIST (`src/export_effnet_onnx.py`), added class atlases and `effnet_onnx.json`, updated dashboard prediction logic (`app.js`, `build.py`), and documented the feature in both READMEs.
+- **Changed files (20):**
+  - `A` `.gitattributes`
+  - `M` `README.id.md`
+  - `M` `README.md`
+  - `A` `dashboard/data/cifar10/atlas-official.png`
+  - `A` `dashboard/data/cifar10/effnet-adam.onnx`
+  - `A` `dashboard/data/cifar10/effnet-nadam.onnx`
+  - `A` `dashboard/data/effnet_onnx.json`
+  - `A` `dashboard/data/fashion/effnet-adam.onnx`
+  - `A` `dashboard/data/fashion/effnet-nadam.onnx`
+  - `M` `dashboard/index.html`
+  - `M` `dashboard/index.id.html`
+  - `M` `dashboard/src/app.js`
+  - `M` `dashboard/src/body.html`
+  - `M` `dashboard/src/build.py`
+  - `M` `dashboard/src/strings_en.js`
+  - `M` `docs/screenshots/en/effnet.png`
+  - `M` `docs/screenshots/en/mlp.png`
+  - `M` `docs/screenshots/id/effnet.png`
+  - `M` `docs/screenshots/id/mlp.png`
+  - `A` `src/export_effnet_onnx.py`
+
+## `dd537ed` · 2026-11-19 — Accept dropped images anywhere on the page
+
+- **Summary:** Added page-wide drag-and-drop image handling in `dashboard/src/app.js`, `dashboard/src/body.html`, and `dashboard/src/build.py`, and rebuilt both dashboard HTML files.
+- **Changed files (5):**
+  - `M` `dashboard/index.html`
+  - `M` `dashboard/index.id.html`
+  - `M` `dashboard/src/app.js`
+  - `M` `dashboard/src/body.html`
+  - `M` `dashboard/src/build.py`
+
+## `03e707b` · 2026-11-19 — Simplify dashboard dataset, model, and optimizer views
+
+- **Summary:** Streamlined dataset, architecture, and optimizer controls across `dashboard/src/`, removed redundant run files and legacy summary artifacts, updated experiment exports and both READMEs, and rebuilt the dashboards.
+<details>
+<summary>Changed files (34)</summary>
+
+- `M` `README.id.md`
+- `M` `README.md`
+- `M` `dashboard/index.html`
+- `M` `dashboard/index.id.html`
+- `M` `dashboard/src/app.js`
+- `M` `dashboard/src/body.html`
+- `M` `dashboard/src/build.py`
+- `M` `dashboard/src/strings_en.js`
+- `A` `docs/screenshots/en/accuracy.png`
+- `D` `docs/screenshots/en/compare.png`
+- `D` `docs/screenshots/en/comparison.png`
+- `D` `docs/screenshots/en/curves.png`
+- `D` `docs/screenshots/en/dark.png`
+- `A` `docs/screenshots/en/detail.png`
+- `A` `docs/screenshots/en/effnet.png`
+- `D` `docs/screenshots/en/fashion.png`
+- `D` `docs/screenshots/en/flow.png`
+- `M` `docs/screenshots/en/gallery.png`
+- `A` `docs/screenshots/en/mlp.png`
+- `M` `docs/screenshots/en/mobile.png`
+- `D` `docs/screenshots/en/training.png`
+- `A` `docs/screenshots/id/accuracy.png`
+- `D` `docs/screenshots/id/compare.png`
+- `D` `docs/screenshots/id/comparison.png`
+- `D` `docs/screenshots/id/curves.png`
+- `D` `docs/screenshots/id/dark.png`
+- `A` `docs/screenshots/id/detail.png`
+- `A` `docs/screenshots/id/effnet.png`
+- `D` `docs/screenshots/id/fashion.png`
+- `D` `docs/screenshots/id/flow.png`
+- `M` `docs/screenshots/id/gallery.png`
+- `A` `docs/screenshots/id/mlp.png`
+- `M` `docs/screenshots/id/mobile.png`
+- `D` `docs/screenshots/id/training.png`
+
+</details>
+
+## `88b844a` · 2026-11-19 — Default comparison to EfficientNet results and add Windows build compatibility
+
+- **Summary:** Set the comparison view to open on EfficientNet results with links from the full split, improved Windows path handling in `dashboard/src/build.py` and Python experiment scripts, and rebuilt the dashboards.
+- **Changed files (8):**
+  - `M` `dashboard/index.html`
+  - `M` `dashboard/index.id.html`
+  - `M` `dashboard/src/app.js`
+  - `M` `dashboard/src/build.py`
+  - `M` `dashboard/src/strings_en.js`
+  - `M` `src/check_experiments.py`
+  - `M` `src/experiments.py`
+  - `M` `src/export_experiments.py`
+
+## `582b580` · 2026-11-19 — Add EfficientNetV2B0 and controlled MLP/CNN experiments, theme toggle, and sidebar drawer
+
+- **Summary:** Added the full controlled-experiment pipeline (`src/experiments.py`, `src/export_experiments.py`, `src/check_experiments.py`), Colab comparison notebook (`notebooks/model_comparison.ipynb`), splits/runs/results artifacts across CIFAR-10 and Fashion-MNIST, header theme toggle, sidebar drawer, and updated READMEs.
+<details>
+<summary>Changed files (338)</summary>
+
+- `M` `.gitignore`
+- `M` `README.id.md`
+- `M` `README.md`
+- `A` `dashboard/data/cifar10/experiments.json`
+- `A` `dashboard/data/cifar10/runs/budget__cnn-adam-e10__s1.json`
+- `A` `dashboard/data/cifar10/runs/budget__cnn-adam-e10__s2.json`
+- `A` `dashboard/data/cifar10/runs/budget__cnn-adam-e10__s3.json`
+- `A` `dashboard/data/cifar10/runs/budget__cnn-adam__s1.json`
+- `A` `dashboard/data/cifar10/runs/budget__cnn-adam__s2.json`
+- `A` `dashboard/data/cifar10/runs/budget__cnn-adam__s3.json`
+- `A` `dashboard/data/cifar10/runs/budget__effnet-adam__s1.json`
+- `A` `dashboard/data/cifar10/runs/budget__effnet-adamw__s1.json`
+- `A` `dashboard/data/cifar10/runs/budget__effnet-nadam__s1.json`
+- `A` `dashboard/data/cifar10/runs/budget__mlp-adam-e10__s1.json`
+- `A` `dashboard/data/cifar10/runs/budget__mlp-adam-e10__s2.json`
+- `A` `dashboard/data/cifar10/runs/budget__mlp-adam-e10__s3.json`
+- `A` `dashboard/data/cifar10/runs/budget__mlp-adam__s1.json`
+- `A` `dashboard/data/cifar10/runs/budget__mlp-adam__s2.json`
+- `A` `dashboard/data/cifar10/runs/budget__mlp-adam__s3.json`
+- `A` `dashboard/data/cifar10/runs/full__cnn-adam-e10__s1.json`
+- `A` `dashboard/data/cifar10/runs/full__cnn-adam-e10__s2.json`
+- `A` `dashboard/data/cifar10/runs/full__cnn-adam-e10__s3.json`
+- `A` `dashboard/data/cifar10/runs/full__cnn-adam__s1.json`
+- `A` `dashboard/data/cifar10/runs/full__cnn-adam__s2.json`
+- `A` `dashboard/data/cifar10/runs/full__cnn-adam__s3.json`
+- `A` `dashboard/data/cifar10/runs/full__mlp-adam-e10__s1.json`
+- `A` `dashboard/data/cifar10/runs/full__mlp-adam-e10__s2.json`
+- `A` `dashboard/data/cifar10/runs/full__mlp-adam-e10__s3.json`
+- `A` `dashboard/data/cifar10/runs/full__mlp-adam__s1.json`
+- `A` `dashboard/data/cifar10/runs/full__mlp-adam__s2.json`
+- `A` `dashboard/data/cifar10/runs/full__mlp-adam__s3.json`
+- `A` `dashboard/data/cifar10/runs/historical__cnn-adadelta__s42.json`
+- `A` `dashboard/data/cifar10/runs/historical__cnn-adagrad__s42.json`
+- `A` `dashboard/data/cifar10/runs/historical__cnn-adam__s42.json`
+- `A` `dashboard/data/cifar10/runs/historical__cnn-adamw__s42.json`
+- `A` `dashboard/data/cifar10/runs/historical__cnn-nadam__s42.json`
+- `A` `dashboard/data/cifar10/runs/historical__cnn-rmsprop__s42.json`
+- `A` `dashboard/data/cifar10/runs/historical__cnn-sgd-momentum__s42.json`
+- `A` `dashboard/data/cifar10/runs/historical__cnn-sgd__s42.json`
+- `A` `dashboard/data/cifar10/runs/historical__mlp-adadelta__s42.json`
+- `A` `dashboard/data/cifar10/runs/historical__mlp-adagrad__s42.json`
+- `A` `dashboard/data/cifar10/runs/historical__mlp-adam__s42.json`
+- `A` `dashboard/data/cifar10/runs/historical__mlp-adamw__s42.json`
+- `A` `dashboard/data/cifar10/runs/historical__mlp-nadam__s42.json`
+- `A` `dashboard/data/cifar10/runs/historical__mlp-rmsprop__s42.json`
+- `A` `dashboard/data/cifar10/runs/historical__mlp-sgd-momentum__s42.json`
+- `A` `dashboard/data/cifar10/runs/historical__mlp-sgd__s42.json`
+- `A` `dashboard/data/fashion/experiments.json`
+- `A` `dashboard/data/fashion/runs/budget__cnn-adam-e10__s1.json`
+- `A` `dashboard/data/fashion/runs/budget__cnn-adam-e10__s2.json`
+- `A` `dashboard/data/fashion/runs/budget__cnn-adam-e10__s3.json`
+- `A` `dashboard/data/fashion/runs/budget__cnn-adam__s1.json`
+- `A` `dashboard/data/fashion/runs/budget__cnn-adam__s2.json`
+- `A` `dashboard/data/fashion/runs/budget__cnn-adam__s3.json`
+- `A` `dashboard/data/fashion/runs/budget__effnet-adam__s1.json`
+- `A` `dashboard/data/fashion/runs/budget__effnet-adam__s2.json`
+- `A` `dashboard/data/fashion/runs/budget__effnet-adam__s3.json`
+- `A` `dashboard/data/fashion/runs/budget__effnet-adamw__s1.json`
+- `A` `dashboard/data/fashion/runs/budget__effnet-adamw__s2.json`
+- `A` `dashboard/data/fashion/runs/budget__effnet-adamw__s3.json`
+- `A` `dashboard/data/fashion/runs/budget__effnet-nadam__s1.json`
+- `A` `dashboard/data/fashion/runs/budget__effnet-nadam__s2.json`
+- `A` `dashboard/data/fashion/runs/budget__effnet-nadam__s3.json`
+- `A` `dashboard/data/fashion/runs/budget__mlp-adam-e10__s1.json`
+- `A` `dashboard/data/fashion/runs/budget__mlp-adam-e10__s2.json`
+- `A` `dashboard/data/fashion/runs/budget__mlp-adam-e10__s3.json`
+- `A` `dashboard/data/fashion/runs/budget__mlp-adam__s1.json`
+- `A` `dashboard/data/fashion/runs/budget__mlp-adam__s2.json`
+- `A` `dashboard/data/fashion/runs/budget__mlp-adam__s3.json`
+- `A` `dashboard/data/fashion/runs/full__cnn-adam-e10__s1.json`
+- `A` `dashboard/data/fashion/runs/full__cnn-adam-e10__s2.json`
+- `A` `dashboard/data/fashion/runs/full__cnn-adam-e10__s3.json`
+- `A` `dashboard/data/fashion/runs/full__cnn-adam__s1.json`
+- `A` `dashboard/data/fashion/runs/full__cnn-adam__s2.json`
+- `A` `dashboard/data/fashion/runs/full__cnn-adam__s3.json`
+- `A` `dashboard/data/fashion/runs/full__mlp-adam-e10__s1.json`
+- `A` `dashboard/data/fashion/runs/full__mlp-adam-e10__s2.json`
+- `A` `dashboard/data/fashion/runs/full__mlp-adam-e10__s3.json`
+- `A` `dashboard/data/fashion/runs/full__mlp-adam__s1.json`
+- `A` `dashboard/data/fashion/runs/full__mlp-adam__s2.json`
+- `A` `dashboard/data/fashion/runs/full__mlp-adam__s3.json`
+- `A` `dashboard/data/fashion/runs/historical__cnn-adadelta__s42.json`
+- `A` `dashboard/data/fashion/runs/historical__cnn-adagrad__s42.json`
+- `A` `dashboard/data/fashion/runs/historical__cnn-adam__s42.json`
+- `A` `dashboard/data/fashion/runs/historical__cnn-adamw__s42.json`
+- `A` `dashboard/data/fashion/runs/historical__cnn-nadam__s42.json`
+- `A` `dashboard/data/fashion/runs/historical__cnn-rmsprop__s42.json`
+- `A` `dashboard/data/fashion/runs/historical__cnn-sgd-momentum__s42.json`
+- `A` `dashboard/data/fashion/runs/historical__cnn-sgd__s42.json`
+- `A` `dashboard/data/fashion/runs/historical__mlp-adadelta__s42.json`
+- `A` `dashboard/data/fashion/runs/historical__mlp-adagrad__s42.json`
+- `A` `dashboard/data/fashion/runs/historical__mlp-adam__s42.json`
+- `A` `dashboard/data/fashion/runs/historical__mlp-adamw__s42.json`
+- `A` `dashboard/data/fashion/runs/historical__mlp-nadam__s42.json`
+- `A` `dashboard/data/fashion/runs/historical__mlp-rmsprop__s42.json`
+- `A` `dashboard/data/fashion/runs/historical__mlp-sgd-momentum__s42.json`
+- `A` `dashboard/data/fashion/runs/historical__mlp-sgd__s42.json`
+- `M` `dashboard/index.html`
+- `M` `dashboard/index.id.html`
+- `A` `dashboard/src/app.js`
+- `A` `dashboard/src/base.css`
+- `A` `dashboard/src/body.html`
+- `A` `dashboard/src/build.py`
+- `A` `dashboard/src/head.html`
+- `A` `dashboard/src/strings_en.js`
+- `D` `docs/screenshots/en/collapsed.png`
+- `M` `docs/screenshots/en/compare.png`
+- `A` `docs/screenshots/en/comparison.png`
+- `A` `docs/screenshots/en/curves.png`
+- `M` `docs/screenshots/en/dark.png`
+- `D` `docs/screenshots/en/detail.png`
+- `M` `docs/screenshots/en/fashion.png`
+- `M` `docs/screenshots/en/flow.png`
+- `M` `docs/screenshots/en/gallery.png`
+- `D` `docs/screenshots/en/mlp.png`
+- `M` `docs/screenshots/en/mobile.png`
+- `M` `docs/screenshots/en/training.png`
+- `D` `docs/screenshots/id/collapsed.png`
+- `M` `docs/screenshots/id/compare.png`
+- `A` `docs/screenshots/id/comparison.png`
+- `A` `docs/screenshots/id/curves.png`
+- `M` `docs/screenshots/id/dark.png`
+- `D` `docs/screenshots/id/detail.png`
+- `M` `docs/screenshots/id/fashion.png`
+- `M` `docs/screenshots/id/flow.png`
+- `M` `docs/screenshots/id/gallery.png`
+- `D` `docs/screenshots/id/mlp.png`
+- `M` `docs/screenshots/id/mobile.png`
+- `M` `docs/screenshots/id/training.png`
+- `A` `experiments/runs/budget/cifar10/cnn-adam/seed-1/epoch10/metrics.json`
+- `A` `experiments/runs/budget/cifar10/cnn-adam/seed-1/epoch10/test_predictions.npz`
+- `A` `experiments/runs/budget/cifar10/cnn-adam/seed-1/history.json`
+- `A` `experiments/runs/budget/cifar10/cnn-adam/seed-1/metrics.json`
+- `A` `experiments/runs/budget/cifar10/cnn-adam/seed-1/run.json`
+- `A` `experiments/runs/budget/cifar10/cnn-adam/seed-1/test_predictions.npz`
+- `A` `experiments/runs/budget/cifar10/cnn-adam/seed-2/epoch10/metrics.json`
+- `A` `experiments/runs/budget/cifar10/cnn-adam/seed-2/epoch10/test_predictions.npz`
+- `A` `experiments/runs/budget/cifar10/cnn-adam/seed-2/history.json`
+- `A` `experiments/runs/budget/cifar10/cnn-adam/seed-2/metrics.json`
+- `A` `experiments/runs/budget/cifar10/cnn-adam/seed-2/run.json`
+- `A` `experiments/runs/budget/cifar10/cnn-adam/seed-2/test_predictions.npz`
+- `A` `experiments/runs/budget/cifar10/cnn-adam/seed-3/epoch10/metrics.json`
+- `A` `experiments/runs/budget/cifar10/cnn-adam/seed-3/epoch10/test_predictions.npz`
+- `A` `experiments/runs/budget/cifar10/cnn-adam/seed-3/history.json`
+- `A` `experiments/runs/budget/cifar10/cnn-adam/seed-3/metrics.json`
+- `A` `experiments/runs/budget/cifar10/cnn-adam/seed-3/run.json`
+- `A` `experiments/runs/budget/cifar10/cnn-adam/seed-3/test_predictions.npz`
+- `A` `experiments/runs/budget/cifar10/effnet-adam/seed-1/history.json`
+- `A` `experiments/runs/budget/cifar10/effnet-adam/seed-1/metrics.json`
+- `A` `experiments/runs/budget/cifar10/effnet-adam/seed-1/run.json`
+- `A` `experiments/runs/budget/cifar10/effnet-adam/seed-1/test_predictions.npz`
+- `A` `experiments/runs/budget/cifar10/effnet-adamw/seed-1/history.json`
+- `A` `experiments/runs/budget/cifar10/effnet-adamw/seed-1/metrics.json`
+- `A` `experiments/runs/budget/cifar10/effnet-adamw/seed-1/run.json`
+- `A` `experiments/runs/budget/cifar10/effnet-adamw/seed-1/test_predictions.npz`
+- `A` `experiments/runs/budget/cifar10/effnet-nadam/seed-1/history.json`
+- `A` `experiments/runs/budget/cifar10/effnet-nadam/seed-1/metrics.json`
+- `A` `experiments/runs/budget/cifar10/effnet-nadam/seed-1/run.json`
+- `A` `experiments/runs/budget/cifar10/effnet-nadam/seed-1/test_predictions.npz`
+- `A` `experiments/runs/budget/cifar10/effnet-warmup/seed-1/history.json`
+- `A` `experiments/runs/budget/cifar10/effnet-warmup/seed-1/run.json`
+- `A` `experiments/runs/budget/cifar10/mlp-adam/seed-1/epoch10/metrics.json`
+- `A` `experiments/runs/budget/cifar10/mlp-adam/seed-1/epoch10/test_predictions.npz`
+- `A` `experiments/runs/budget/cifar10/mlp-adam/seed-1/history.json`
+- `A` `experiments/runs/budget/cifar10/mlp-adam/seed-1/metrics.json`
+- `A` `experiments/runs/budget/cifar10/mlp-adam/seed-1/run.json`
+- `A` `experiments/runs/budget/cifar10/mlp-adam/seed-1/test_predictions.npz`
+- `A` `experiments/runs/budget/cifar10/mlp-adam/seed-2/epoch10/metrics.json`
+- `A` `experiments/runs/budget/cifar10/mlp-adam/seed-2/epoch10/test_predictions.npz`
+- `A` `experiments/runs/budget/cifar10/mlp-adam/seed-2/history.json`
+- `A` `experiments/runs/budget/cifar10/mlp-adam/seed-2/metrics.json`
+- `A` `experiments/runs/budget/cifar10/mlp-adam/seed-2/run.json`
+- `A` `experiments/runs/budget/cifar10/mlp-adam/seed-2/test_predictions.npz`
+- `A` `experiments/runs/budget/cifar10/mlp-adam/seed-3/epoch10/metrics.json`
+- `A` `experiments/runs/budget/cifar10/mlp-adam/seed-3/epoch10/test_predictions.npz`
+- `A` `experiments/runs/budget/cifar10/mlp-adam/seed-3/history.json`
+- `A` `experiments/runs/budget/cifar10/mlp-adam/seed-3/metrics.json`
+- `A` `experiments/runs/budget/cifar10/mlp-adam/seed-3/run.json`
+- `A` `experiments/runs/budget/cifar10/mlp-adam/seed-3/test_predictions.npz`
+- `A` `experiments/runs/budget/fashion/cnn-adam/seed-1/epoch10/metrics.json`
+- `A` `experiments/runs/budget/fashion/cnn-adam/seed-1/epoch10/test_predictions.npz`
+- `A` `experiments/runs/budget/fashion/cnn-adam/seed-1/history.json`
+- `A` `experiments/runs/budget/fashion/cnn-adam/seed-1/metrics.json`
+- `A` `experiments/runs/budget/fashion/cnn-adam/seed-1/run.json`
+- `A` `experiments/runs/budget/fashion/cnn-adam/seed-1/test_predictions.npz`
+- `A` `experiments/runs/budget/fashion/cnn-adam/seed-2/epoch10/metrics.json`
+- `A` `experiments/runs/budget/fashion/cnn-adam/seed-2/epoch10/test_predictions.npz`
+- `A` `experiments/runs/budget/fashion/cnn-adam/seed-2/history.json`
+- `A` `experiments/runs/budget/fashion/cnn-adam/seed-2/metrics.json`
+- `A` `experiments/runs/budget/fashion/cnn-adam/seed-2/run.json`
+- `A` `experiments/runs/budget/fashion/cnn-adam/seed-2/test_predictions.npz`
+- `A` `experiments/runs/budget/fashion/cnn-adam/seed-3/epoch10/metrics.json`
+- `A` `experiments/runs/budget/fashion/cnn-adam/seed-3/epoch10/test_predictions.npz`
+- `A` `experiments/runs/budget/fashion/cnn-adam/seed-3/history.json`
+- `A` `experiments/runs/budget/fashion/cnn-adam/seed-3/metrics.json`
+- `A` `experiments/runs/budget/fashion/cnn-adam/seed-3/run.json`
+- `A` `experiments/runs/budget/fashion/cnn-adam/seed-3/test_predictions.npz`
+- `A` `experiments/runs/budget/fashion/effnet-adam/seed-1/history.json`
+- `A` `experiments/runs/budget/fashion/effnet-adam/seed-1/metrics.json`
+- `A` `experiments/runs/budget/fashion/effnet-adam/seed-1/run.json`
+- `A` `experiments/runs/budget/fashion/effnet-adam/seed-1/test_predictions.npz`
+- `A` `experiments/runs/budget/fashion/effnet-adam/seed-2/history.json`
+- `A` `experiments/runs/budget/fashion/effnet-adam/seed-2/metrics.json`
+- `A` `experiments/runs/budget/fashion/effnet-adam/seed-2/run.json`
+- `A` `experiments/runs/budget/fashion/effnet-adam/seed-2/test_predictions.npz`
+- `A` `experiments/runs/budget/fashion/effnet-adam/seed-3/history.json`
+- `A` `experiments/runs/budget/fashion/effnet-adam/seed-3/metrics.json`
+- `A` `experiments/runs/budget/fashion/effnet-adam/seed-3/run.json`
+- `A` `experiments/runs/budget/fashion/effnet-adam/seed-3/test_predictions.npz`
+- `A` `experiments/runs/budget/fashion/effnet-adamw/seed-1/history.json`
+- `A` `experiments/runs/budget/fashion/effnet-adamw/seed-1/metrics.json`
+- `A` `experiments/runs/budget/fashion/effnet-adamw/seed-1/run.json`
+- `A` `experiments/runs/budget/fashion/effnet-adamw/seed-1/test_predictions.npz`
+- `A` `experiments/runs/budget/fashion/effnet-adamw/seed-2/history.json`
+- `A` `experiments/runs/budget/fashion/effnet-adamw/seed-2/metrics.json`
+- `A` `experiments/runs/budget/fashion/effnet-adamw/seed-2/run.json`
+- `A` `experiments/runs/budget/fashion/effnet-adamw/seed-2/test_predictions.npz`
+- `A` `experiments/runs/budget/fashion/effnet-adamw/seed-3/history.json`
+- `A` `experiments/runs/budget/fashion/effnet-adamw/seed-3/metrics.json`
+- `A` `experiments/runs/budget/fashion/effnet-adamw/seed-3/run.json`
+- `A` `experiments/runs/budget/fashion/effnet-adamw/seed-3/test_predictions.npz`
+- `A` `experiments/runs/budget/fashion/effnet-nadam/seed-1/history.json`
+- `A` `experiments/runs/budget/fashion/effnet-nadam/seed-1/metrics.json`
+- `A` `experiments/runs/budget/fashion/effnet-nadam/seed-1/run.json`
+- `A` `experiments/runs/budget/fashion/effnet-nadam/seed-1/test_predictions.npz`
+- `A` `experiments/runs/budget/fashion/effnet-nadam/seed-2/history.json`
+- `A` `experiments/runs/budget/fashion/effnet-nadam/seed-2/metrics.json`
+- `A` `experiments/runs/budget/fashion/effnet-nadam/seed-2/run.json`
+- `A` `experiments/runs/budget/fashion/effnet-nadam/seed-2/test_predictions.npz`
+- `A` `experiments/runs/budget/fashion/effnet-nadam/seed-3/history.json`
+- `A` `experiments/runs/budget/fashion/effnet-nadam/seed-3/metrics.json`
+- `A` `experiments/runs/budget/fashion/effnet-nadam/seed-3/run.json`
+- `A` `experiments/runs/budget/fashion/effnet-nadam/seed-3/test_predictions.npz`
+- `A` `experiments/runs/budget/fashion/effnet-warmup/seed-1/history.json`
+- `A` `experiments/runs/budget/fashion/effnet-warmup/seed-1/run.json`
+- `A` `experiments/runs/budget/fashion/effnet-warmup/seed-2/history.json`
+- `A` `experiments/runs/budget/fashion/effnet-warmup/seed-2/run.json`
+- `A` `experiments/runs/budget/fashion/effnet-warmup/seed-3/history.json`
+- `A` `experiments/runs/budget/fashion/effnet-warmup/seed-3/run.json`
+- `A` `experiments/runs/budget/fashion/mlp-adam/seed-1/epoch10/metrics.json`
+- `A` `experiments/runs/budget/fashion/mlp-adam/seed-1/epoch10/test_predictions.npz`
+- `A` `experiments/runs/budget/fashion/mlp-adam/seed-1/history.json`
+- `A` `experiments/runs/budget/fashion/mlp-adam/seed-1/metrics.json`
+- `A` `experiments/runs/budget/fashion/mlp-adam/seed-1/run.json`
+- `A` `experiments/runs/budget/fashion/mlp-adam/seed-1/test_predictions.npz`
+- `A` `experiments/runs/budget/fashion/mlp-adam/seed-2/epoch10/metrics.json`
+- `A` `experiments/runs/budget/fashion/mlp-adam/seed-2/epoch10/test_predictions.npz`
+- `A` `experiments/runs/budget/fashion/mlp-adam/seed-2/history.json`
+- `A` `experiments/runs/budget/fashion/mlp-adam/seed-2/metrics.json`
+- `A` `experiments/runs/budget/fashion/mlp-adam/seed-2/run.json`
+- `A` `experiments/runs/budget/fashion/mlp-adam/seed-2/test_predictions.npz`
+- `A` `experiments/runs/budget/fashion/mlp-adam/seed-3/epoch10/metrics.json`
+- `A` `experiments/runs/budget/fashion/mlp-adam/seed-3/epoch10/test_predictions.npz`
+- `A` `experiments/runs/budget/fashion/mlp-adam/seed-3/history.json`
+- `A` `experiments/runs/budget/fashion/mlp-adam/seed-3/metrics.json`
+- `A` `experiments/runs/budget/fashion/mlp-adam/seed-3/run.json`
+- `A` `experiments/runs/budget/fashion/mlp-adam/seed-3/test_predictions.npz`
+- `A` `experiments/runs/full/cifar10/cnn-adam/seed-1/epoch10/metrics.json`
+- `A` `experiments/runs/full/cifar10/cnn-adam/seed-1/epoch10/test_predictions.npz`
+- `A` `experiments/runs/full/cifar10/cnn-adam/seed-1/history.json`
+- `A` `experiments/runs/full/cifar10/cnn-adam/seed-1/metrics.json`
+- `A` `experiments/runs/full/cifar10/cnn-adam/seed-1/run.json`
+- `A` `experiments/runs/full/cifar10/cnn-adam/seed-1/test_predictions.npz`
+- `A` `experiments/runs/full/cifar10/cnn-adam/seed-2/epoch10/metrics.json`
+- `A` `experiments/runs/full/cifar10/cnn-adam/seed-2/epoch10/test_predictions.npz`
+- `A` `experiments/runs/full/cifar10/cnn-adam/seed-2/history.json`
+- `A` `experiments/runs/full/cifar10/cnn-adam/seed-2/metrics.json`
+- `A` `experiments/runs/full/cifar10/cnn-adam/seed-2/run.json`
+- `A` `experiments/runs/full/cifar10/cnn-adam/seed-2/test_predictions.npz`
+- `A` `experiments/runs/full/cifar10/cnn-adam/seed-3/epoch10/metrics.json`
+- `A` `experiments/runs/full/cifar10/cnn-adam/seed-3/epoch10/test_predictions.npz`
+- `A` `experiments/runs/full/cifar10/cnn-adam/seed-3/history.json`
+- `A` `experiments/runs/full/cifar10/cnn-adam/seed-3/metrics.json`
+- `A` `experiments/runs/full/cifar10/cnn-adam/seed-3/run.json`
+- `A` `experiments/runs/full/cifar10/cnn-adam/seed-3/test_predictions.npz`
+- `A` `experiments/runs/full/cifar10/mlp-adam/seed-1/epoch10/metrics.json`
+- `A` `experiments/runs/full/cifar10/mlp-adam/seed-1/epoch10/test_predictions.npz`
+- `A` `experiments/runs/full/cifar10/mlp-adam/seed-1/history.json`
+- `A` `experiments/runs/full/cifar10/mlp-adam/seed-1/metrics.json`
+- `A` `experiments/runs/full/cifar10/mlp-adam/seed-1/run.json`
+- `A` `experiments/runs/full/cifar10/mlp-adam/seed-1/test_predictions.npz`
+- `A` `experiments/runs/full/cifar10/mlp-adam/seed-2/epoch10/metrics.json`
+- `A` `experiments/runs/full/cifar10/mlp-adam/seed-2/epoch10/test_predictions.npz`
+- `A` `experiments/runs/full/cifar10/mlp-adam/seed-2/history.json`
+- `A` `experiments/runs/full/cifar10/mlp-adam/seed-2/metrics.json`
+- `A` `experiments/runs/full/cifar10/mlp-adam/seed-2/run.json`
+- `A` `experiments/runs/full/cifar10/mlp-adam/seed-2/test_predictions.npz`
+- `A` `experiments/runs/full/cifar10/mlp-adam/seed-3/epoch10/metrics.json`
+- `A` `experiments/runs/full/cifar10/mlp-adam/seed-3/epoch10/test_predictions.npz`
+- `A` `experiments/runs/full/cifar10/mlp-adam/seed-3/history.json`
+- `A` `experiments/runs/full/cifar10/mlp-adam/seed-3/metrics.json`
+- `A` `experiments/runs/full/cifar10/mlp-adam/seed-3/run.json`
+- `A` `experiments/runs/full/cifar10/mlp-adam/seed-3/test_predictions.npz`
+- `A` `experiments/runs/full/fashion/cnn-adam/seed-1/epoch10/metrics.json`
+- `A` `experiments/runs/full/fashion/cnn-adam/seed-1/epoch10/test_predictions.npz`
+- `A` `experiments/runs/full/fashion/cnn-adam/seed-1/history.json`
+- `A` `experiments/runs/full/fashion/cnn-adam/seed-1/metrics.json`
+- `A` `experiments/runs/full/fashion/cnn-adam/seed-1/run.json`
+- `A` `experiments/runs/full/fashion/cnn-adam/seed-1/test_predictions.npz`
+- `A` `experiments/runs/full/fashion/cnn-adam/seed-2/epoch10/metrics.json`
+- `A` `experiments/runs/full/fashion/cnn-adam/seed-2/epoch10/test_predictions.npz`
+- `A` `experiments/runs/full/fashion/cnn-adam/seed-2/history.json`
+- `A` `experiments/runs/full/fashion/cnn-adam/seed-2/metrics.json`
+- `A` `experiments/runs/full/fashion/cnn-adam/seed-2/run.json`
+- `A` `experiments/runs/full/fashion/cnn-adam/seed-2/test_predictions.npz`
+- `A` `experiments/runs/full/fashion/cnn-adam/seed-3/epoch10/metrics.json`
+- `A` `experiments/runs/full/fashion/cnn-adam/seed-3/epoch10/test_predictions.npz`
+- `A` `experiments/runs/full/fashion/cnn-adam/seed-3/history.json`
+- `A` `experiments/runs/full/fashion/cnn-adam/seed-3/metrics.json`
+- `A` `experiments/runs/full/fashion/cnn-adam/seed-3/run.json`
+- `A` `experiments/runs/full/fashion/cnn-adam/seed-3/test_predictions.npz`
+- `A` `experiments/runs/full/fashion/mlp-adam/seed-1/epoch10/metrics.json`
+- `A` `experiments/runs/full/fashion/mlp-adam/seed-1/epoch10/test_predictions.npz`
+- `A` `experiments/runs/full/fashion/mlp-adam/seed-1/history.json`
+- `A` `experiments/runs/full/fashion/mlp-adam/seed-1/metrics.json`
+- `A` `experiments/runs/full/fashion/mlp-adam/seed-1/run.json`
+- `A` `experiments/runs/full/fashion/mlp-adam/seed-1/test_predictions.npz`
+- `A` `experiments/runs/full/fashion/mlp-adam/seed-2/epoch10/metrics.json`
+- `A` `experiments/runs/full/fashion/mlp-adam/seed-2/epoch10/test_predictions.npz`
+- `A` `experiments/runs/full/fashion/mlp-adam/seed-2/history.json`
+- `A` `experiments/runs/full/fashion/mlp-adam/seed-2/metrics.json`
+- `A` `experiments/runs/full/fashion/mlp-adam/seed-2/run.json`
+- `A` `experiments/runs/full/fashion/mlp-adam/seed-2/test_predictions.npz`
+- `A` `experiments/runs/full/fashion/mlp-adam/seed-3/epoch10/metrics.json`
+- `A` `experiments/runs/full/fashion/mlp-adam/seed-3/epoch10/test_predictions.npz`
+- `A` `experiments/runs/full/fashion/mlp-adam/seed-3/history.json`
+- `A` `experiments/runs/full/fashion/mlp-adam/seed-3/metrics.json`
+- `A` `experiments/runs/full/fashion/mlp-adam/seed-3/run.json`
+- `A` `experiments/runs/full/fashion/mlp-adam/seed-3/test_predictions.npz`
+- `A` `experiments/splits/cifar10.json`
+- `A` `experiments/splits/cifar10_jpeg_to_official.json`
+- `A` `experiments/splits/fashion.json`
+- `A` `notebooks/model_comparison.ipynb`
+- `A` `results/controlled_runs.csv`
+- `A` `results/controlled_summary.csv`
+- `A` `src/check_experiments.py`
+- `A` `src/experiments.py`
+- `A` `src/export_experiments.py`
+
+</details>
+
+## `a3eb6e0` · 2026-11-19 — Add MLP/CNN model switch, collapsible sidebar, and trained models
+
+- **Summary:** Added model switching between MLP and CNN (`dashboard/src/`), organized trained `.keras` and `.history.json` models (`models/`), exported per-dataset dashboard payloads (`dashboard/data/cifar10/`, `dashboard/data/fashion/`), and updated training notebooks, scripts, and READMEs.
+<details>
+<summary>Changed files (146)</summary>
+
+- `M` `.gitignore`
+- `M` `README.id.md`
+- `M` `README.md`
+- `M` `dashboard/data/cifar10/data.json`
+- `D` `dashboard/data/cifar10/w-adadelta.json`
+- `D` `dashboard/data/cifar10/w-adagrad.json`
+- `D` `dashboard/data/cifar10/w-adam.json`
+- `D` `dashboard/data/cifar10/w-adamw.json`
+- `A` `dashboard/data/cifar10/w-cnn-adadelta.json`
+- `A` `dashboard/data/cifar10/w-cnn-adagrad.json`
+- `A` `dashboard/data/cifar10/w-cnn-adam.json`
+- `A` `dashboard/data/cifar10/w-cnn-adamw.json`
+- `A` `dashboard/data/cifar10/w-cnn-nadam.json`
+- `A` `dashboard/data/cifar10/w-cnn-rmsprop.json`
+- `A` `dashboard/data/cifar10/w-cnn-sgd-momentum.json`
+- `A` `dashboard/data/cifar10/w-cnn-sgd.json`
+- `A` `dashboard/data/cifar10/w-mlp-adadelta.json`
+- `A` `dashboard/data/cifar10/w-mlp-adagrad.json`
+- `A` `dashboard/data/cifar10/w-mlp-adam.json`
+- `A` `dashboard/data/cifar10/w-mlp-adamw.json`
+- `A` `dashboard/data/cifar10/w-mlp-nadam.json`
+- `A` `dashboard/data/cifar10/w-mlp-rmsprop.json`
+- `A` `dashboard/data/cifar10/w-mlp-sgd-momentum.json`
+- `A` `dashboard/data/cifar10/w-mlp-sgd.json`
+- `D` `dashboard/data/cifar10/w-nadam.json`
+- `D` `dashboard/data/cifar10/w-rmsprop.json`
+- `D` `dashboard/data/cifar10/w-sgd-momentum.json`
+- `D` `dashboard/data/cifar10/w-sgd.json`
+- `M` `dashboard/data/fashion/data.json`
+- `D` `dashboard/data/fashion/w-adadelta.json`
+- `D` `dashboard/data/fashion/w-adagrad.json`
+- `D` `dashboard/data/fashion/w-adam.json`
+- `D` `dashboard/data/fashion/w-adamw.json`
+- `A` `dashboard/data/fashion/w-cnn-adadelta.json`
+- `A` `dashboard/data/fashion/w-cnn-adagrad.json`
+- `A` `dashboard/data/fashion/w-cnn-adam.json`
+- `A` `dashboard/data/fashion/w-cnn-adamw.json`
+- `A` `dashboard/data/fashion/w-cnn-nadam.json`
+- `A` `dashboard/data/fashion/w-cnn-rmsprop.json`
+- `A` `dashboard/data/fashion/w-cnn-sgd-momentum.json`
+- `A` `dashboard/data/fashion/w-cnn-sgd.json`
+- `A` `dashboard/data/fashion/w-mlp-adadelta.json`
+- `A` `dashboard/data/fashion/w-mlp-adagrad.json`
+- `A` `dashboard/data/fashion/w-mlp-adam.json`
+- `A` `dashboard/data/fashion/w-mlp-adamw.json`
+- `A` `dashboard/data/fashion/w-mlp-nadam.json`
+- `A` `dashboard/data/fashion/w-mlp-rmsprop.json`
+- `A` `dashboard/data/fashion/w-mlp-sgd-momentum.json`
+- `A` `dashboard/data/fashion/w-mlp-sgd.json`
+- `D` `dashboard/data/fashion/w-nadam.json`
+- `D` `dashboard/data/fashion/w-rmsprop.json`
+- `D` `dashboard/data/fashion/w-sgd-momentum.json`
+- `D` `dashboard/data/fashion/w-sgd.json`
+- `M` `dashboard/data/summary.json`
+- `M` `dashboard/index.html`
+- `M` `dashboard/index.id.html`
+- `A` `docs/screenshots/en/collapsed.png`
+- `M` `docs/screenshots/en/compare.png`
+- `M` `docs/screenshots/en/dark.png`
+- `M` `docs/screenshots/en/detail.png`
+- `M` `docs/screenshots/en/fashion.png`
+- `M` `docs/screenshots/en/flow.png`
+- `M` `docs/screenshots/en/gallery.png`
+- `A` `docs/screenshots/en/mlp.png`
+- `M` `docs/screenshots/en/mobile.png`
+- `M` `docs/screenshots/en/training.png`
+- `A` `docs/screenshots/id/collapsed.png`
+- `M` `docs/screenshots/id/compare.png`
+- `M` `docs/screenshots/id/dark.png`
+- `M` `docs/screenshots/id/detail.png`
+- `M` `docs/screenshots/id/fashion.png`
+- `M` `docs/screenshots/id/flow.png`
+- `M` `docs/screenshots/id/gallery.png`
+- `A` `docs/screenshots/id/mlp.png`
+- `M` `docs/screenshots/id/mobile.png`
+- `M` `docs/screenshots/id/training.png`
+- `A` `models/cifar10/cnn-adadelta.history.json`
+- `A` `models/cifar10/cnn-adadelta.keras`
+- `A` `models/cifar10/cnn-adagrad.history.json`
+- `A` `models/cifar10/cnn-adagrad.keras`
+- `A` `models/cifar10/cnn-adam.history.json`
+- `A` `models/cifar10/cnn-adam.keras`
+- `A` `models/cifar10/cnn-adamw.history.json`
+- `A` `models/cifar10/cnn-adamw.keras`
+- `A` `models/cifar10/cnn-nadam.history.json`
+- `A` `models/cifar10/cnn-nadam.keras`
+- `A` `models/cifar10/cnn-rmsprop.history.json`
+- `A` `models/cifar10/cnn-rmsprop.keras`
+- `A` `models/cifar10/cnn-sgd-momentum.history.json`
+- `A` `models/cifar10/cnn-sgd-momentum.keras`
+- `A` `models/cifar10/cnn-sgd.history.json`
+- `A` `models/cifar10/cnn-sgd.keras`
+- `A` `models/cifar10/mlp-adadelta.history.json`
+- `A` `models/cifar10/mlp-adadelta.keras`
+- `A` `models/cifar10/mlp-adagrad.history.json`
+- `A` `models/cifar10/mlp-adagrad.keras`
+- `A` `models/cifar10/mlp-adam.history.json`
+- `A` `models/cifar10/mlp-adam.keras`
+- `A` `models/cifar10/mlp-adamw.history.json`
+- `A` `models/cifar10/mlp-adamw.keras`
+- `A` `models/cifar10/mlp-nadam.history.json`
+- `A` `models/cifar10/mlp-nadam.keras`
+- `A` `models/cifar10/mlp-rmsprop.history.json`
+- `A` `models/cifar10/mlp-rmsprop.keras`
+- `A` `models/cifar10/mlp-sgd-momentum.history.json`
+- `A` `models/cifar10/mlp-sgd-momentum.keras`
+- `A` `models/cifar10/mlp-sgd.history.json`
+- `A` `models/cifar10/mlp-sgd.keras`
+- `A` `models/fashion/cnn-adadelta.history.json`
+- `A` `models/fashion/cnn-adadelta.keras`
+- `A` `models/fashion/cnn-adagrad.history.json`
+- `A` `models/fashion/cnn-adagrad.keras`
+- `A` `models/fashion/cnn-adam.history.json`
+- `A` `models/fashion/cnn-adam.keras`
+- `A` `models/fashion/cnn-adamw.history.json`
+- `A` `models/fashion/cnn-adamw.keras`
+- `A` `models/fashion/cnn-nadam.history.json`
+- `A` `models/fashion/cnn-nadam.keras`
+- `A` `models/fashion/cnn-rmsprop.history.json`
+- `A` `models/fashion/cnn-rmsprop.keras`
+- `A` `models/fashion/cnn-sgd-momentum.history.json`
+- `A` `models/fashion/cnn-sgd-momentum.keras`
+- `A` `models/fashion/cnn-sgd.history.json`
+- `A` `models/fashion/cnn-sgd.keras`
+- `A` `models/fashion/mlp-adadelta.history.json`
+- `A` `models/fashion/mlp-adadelta.keras`
+- `A` `models/fashion/mlp-adagrad.history.json`
+- `A` `models/fashion/mlp-adagrad.keras`
+- `A` `models/fashion/mlp-adam.history.json`
+- `A` `models/fashion/mlp-adam.keras`
+- `A` `models/fashion/mlp-adamw.history.json`
+- `A` `models/fashion/mlp-adamw.keras`
+- `A` `models/fashion/mlp-nadam.history.json`
+- `A` `models/fashion/mlp-nadam.keras`
+- `A` `models/fashion/mlp-rmsprop.history.json`
+- `A` `models/fashion/mlp-rmsprop.keras`
+- `A` `models/fashion/mlp-sgd-momentum.history.json`
+- `A` `models/fashion/mlp-sgd-momentum.keras`
+- `A` `models/fashion/mlp-sgd.history.json`
+- `A` `models/fashion/mlp-sgd.keras`
+- `M` `notebooks/cnn_optimizers.ipynb`
+- `M` `results/cifar10_results.csv`
+- `M` `results/fashion_results.csv`
+- `M` `results/training_history.json`
+- `M` `src/export_dashboard.py`
+- `M` `src/train.py`
+
+</details>
+
+## `b56027c` · 2026-11-18 — Update exported dashboard data and .gitignore
+
+- **Summary:** Regenerated exported `data.json` and optimizer weight JSON files under `dashboard/data/cifar10/` and `dashboard/data/fashion/`, and updated `.gitignore`.
+- **Changed files (20):**
+  - `M` `.gitignore`
+  - `A` `dashboard/data/cifar10/data.json`
+  - `A` `dashboard/data/cifar10/w-adadelta.json`
+  - `A` `dashboard/data/cifar10/w-adagrad.json`
+  - `A` `dashboard/data/cifar10/w-adam.json`
+  - `A` `dashboard/data/cifar10/w-adamw.json`
+  - `A` `dashboard/data/cifar10/w-nadam.json`
+  - `A` `dashboard/data/cifar10/w-rmsprop.json`
+  - `A` `dashboard/data/cifar10/w-sgd-momentum.json`
+  - `A` `dashboard/data/cifar10/w-sgd.json`
+  - `A` `dashboard/data/fashion/data.json`
+  - `A` `dashboard/data/fashion/w-adadelta.json`
+  - `A` `dashboard/data/fashion/w-adagrad.json`
+  - `A` `dashboard/data/fashion/w-adam.json`
+  - `A` `dashboard/data/fashion/w-adamw.json`
+  - `A` `dashboard/data/fashion/w-nadam.json`
+  - `A` `dashboard/data/fashion/w-rmsprop.json`
+  - `A` `dashboard/data/fashion/w-sgd-momentum.json`
+  - `A` `dashboard/data/fashion/w-sgd.json`
+  - `A` `dashboard/data/summary.json`
+
+## `6f0942b` · 2026-11-18 — Add dataset switcher, reorganize dashboard data, and rewrite READMEs
+
+- **Summary:** Moved flat dashboard JSON files into `dashboard/data/cifar10/` and `dashboard/data/fashion/`, introduced modular `dashboard/src/` source files with `build.py`, added `src/train.py`, `src/export_dashboard.py`, `notebooks/cnn_optimizers.ipynb`, `requirements.txt`, and rewrote both READMEs.
+<details>
+<summary>Changed files (37)</summary>
+
+- `A` `.gitignore`
+- `M` `README.id.md`
+- `M` `README.md`
+- `D` `dashboard/data.json`
+- `M` `dashboard/index.html`
+- `M` `dashboard/index.id.html`
+- `D` `dashboard/w-adadelta.json`
+- `D` `dashboard/w-adagrad.json`
+- `D` `dashboard/w-adam.json`
+- `D` `dashboard/w-adamw.json`
+- `D` `dashboard/w-nadam.json`
+- `D` `dashboard/w-rmsprop.json`
+- `D` `dashboard/w-sgd-momentum.json`
+- `D` `dashboard/w-sgd.json`
+- `M` `docs/screenshots/en/compare.png`
+- `M` `docs/screenshots/en/dark.png`
+- `M` `docs/screenshots/en/detail.png`
+- `A` `docs/screenshots/en/fashion.png`
+- `M` `docs/screenshots/en/flow.png`
+- `M` `docs/screenshots/en/gallery.png`
+- `M` `docs/screenshots/en/mobile.png`
+- `M` `docs/screenshots/en/training.png`
+- `M` `docs/screenshots/id/compare.png`
+- `M` `docs/screenshots/id/dark.png`
+- `M` `docs/screenshots/id/detail.png`
+- `A` `docs/screenshots/id/fashion.png`
+- `M` `docs/screenshots/id/flow.png`
+- `M` `docs/screenshots/id/gallery.png`
+- `M` `docs/screenshots/id/mobile.png`
+- `M` `docs/screenshots/id/training.png`
+- `R` `notebooks/cifar10_cnn_optimizers.ipynb` -> `notebooks/cnn_optimizers.ipynb`
+- `A` `results/cifar10_results.csv`
+- `A` `results/fashion_results.csv`
+- `D` `results/optimizer_results.csv`
+- `M` `results/training_history.json`
+- `M` `src/export_dashboard.py`
+- `M` `src/train.py`
+
+</details>
+
+## `82b7015` · 2026-11-17 — Initial upload of CNN optimizer explorer dashboard and results
+
+- **Summary:** Uploaded the initial bilingual dashboard (`dashboard/index.html`, `dashboard/index.id.html`), weight/accuracy JSON exports, CIFAR-10 and Fashion-MNIST training results, root redirect `index.html`, and both READMEs.
+<details>
+<summary>Changed files (34)</summary>
+
+- `A` `README.id.md`
+- `A` `README.md`
+- `A` `dashboard/data.json`
+- `A` `dashboard/index.html`
+- `A` `dashboard/index.id.html`
+- `A` `dashboard/w-adadelta.json`
+- `A` `dashboard/w-adagrad.json`
+- `A` `dashboard/w-adam.json`
+- `A` `dashboard/w-adamw.json`
+- `A` `dashboard/w-nadam.json`
+- `A` `dashboard/w-rmsprop.json`
+- `A` `dashboard/w-sgd-momentum.json`
+- `A` `dashboard/w-sgd.json`
+- `A` `docs/screenshots/en/compare.png`
+- `A` `docs/screenshots/en/dark.png`
+- `A` `docs/screenshots/en/detail.png`
+- `A` `docs/screenshots/en/flow.png`
+- `A` `docs/screenshots/en/gallery.png`
+- `A` `docs/screenshots/en/mobile.png`
+- `A` `docs/screenshots/en/training.png`
+- `A` `docs/screenshots/id/compare.png`
+- `A` `docs/screenshots/id/dark.png`
+- `A` `docs/screenshots/id/detail.png`
+- `A` `docs/screenshots/id/flow.png`
+- `A` `docs/screenshots/id/gallery.png`
+- `A` `docs/screenshots/id/mobile.png`
+- `A` `docs/screenshots/id/training.png`
+- `A` `index.html`
+- `A` `notebooks/cifar10_cnn_optimizers.ipynb`
+- `A` `requirements.txt`
+- `A` `results/optimizer_results.csv`
+- `A` `results/training_history.json`
+- `A` `src/export_dashboard.py`
+- `A` `src/train.py`
+
+</details>

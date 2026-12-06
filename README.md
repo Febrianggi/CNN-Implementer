@@ -292,8 +292,12 @@ Citations:
 │   └── model_comparison.ipynb  MLP vs CNN vs EfficientNetV2B0, the controlled experiments on Colab
 ├── results/                    results tables (historical and controlled) and training histories
 ├── docs/screenshots/           images used in this README
+├── CHANGELOG.md                commit-by-commit change history (English)
+├── CHANGELOG.id.md             commit-by-commit change history (Bahasa Indonesia)
 └── requirements.txt
 ```
+
+See [`CHANGELOG.md`](CHANGELOG.md) ([Bahasa Indonesia](CHANGELOG.id.md)) for the full commit history.
 
 ## Run it yourself
 
