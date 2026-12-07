@@ -593,10 +593,10 @@ MQ.addEventListener("change",initSidebar);
 
 /* ---------- theme (header, right) + nav ---------- */
 function setRamp(){$("#ramp").style.background=`linear-gradient(90deg,${css("--map0")},${css("--map1")},${css("--map2")})`;}
-function setTheme(t){document.documentElement.dataset.theme=t;$("#themeBtn").setAttribute("aria-pressed",t==="dark"?"true":"false");
+function setTheme(t){document.documentElement.dataset.theme=t;const b=$("#themeBtn");b.setAttribute("aria-pressed",t==="dark"?"true":"false");b.setAttribute("aria-label",LANG==="en"?(t==="dark"?"Light mode":"Dark mode"):(t==="dark"?"Mode terang":"Mode gelap"));
   try{localStorage.setItem("cnn-theme",t);}catch(e){}setRamp();
   if(D&&ENTC[S.ds]){buildStrip();renderFlow();renderTraining();renderGallery();renderCompare();labOnTheme();}}
-$("#themeBtn").onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+$("#themeBtn").onclick=()=>{const b=$("#themeBtn");setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");b.classList.remove("is-animating");void b.offsetWidth;b.classList.add("is-animating");};
 document.querySelectorAll(".flow-bar .seg button").forEach(b=>b.onclick=()=>{S.chMode=b.dataset.ch;
   document.querySelectorAll(".flow-bar .seg button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));closeDetail();renderFlow();});
 $("#cmpBtn").onclick=loadAll;
@@ -631,7 +631,7 @@ document.addEventListener("drop",ev=>{if(!hasFiles(ev))return;ev.preventDefault(
 (async()=>{
   initSidebar();
   let t="light";try{t=localStorage.getItem("cnn-theme")||t;}catch(e){}
-  document.documentElement.dataset.theme=t;$("#themeBtn").setAttribute("aria-pressed",t==="dark"?"true":"false");setRamp();
+  document.documentElement.dataset.theme=t;$("#themeBtn").setAttribute("aria-pressed",t==="dark"?"true":"false");$("#themeBtn").setAttribute("aria-label",LANG==="en"?(t==="dark"?"Light mode":"Dark mode"):(t==="dark"?"Mode terang":"Mode gelap"));setRamp();
   try{let d="cifar10";try{d=localStorage.getItem("cnn-dataset")||d;}catch(e){}if(!DSLIST.some(x=>x.key===d))d="cifar10";
     try{const mm=localStorage.getItem("cnn-model"),oo=localStorage.getItem("cnn-opt");if(MODELS.includes(mm))S.model=mm;if(oo)S.opt=oo;}catch(e){}
     S.ds=d;const [c]=await Promise.all([loadDS(d),loadExp(d)]);D=c.D;atlasCtx=c.atlasCtx;CLS=D.classes;buildEntries(d);

@@ -47,10 +47,6 @@ p{margin:0}
 .nav a:hover{background:rgba(255,255,255,.07)}
 .nav a.on{background:rgba(255,255,255,.12)}
 .nav svg{flex:none;opacity:.85}
-.rail-foot{margin-top:auto;display:flex;flex-direction:column;gap:12px;font-size:13px;color:var(--rail-muted)}
-.theme-btn{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:var(--rail-ink);
-  border-radius:var(--r-tile);padding:10px 12px;min-height:44px;cursor:pointer;text-align:left}
-.theme-btn:hover{background:rgba(255,255,255,.13)}
 .rail :focus-visible{outline-color:#9DBBFF}
 
 main{padding:28px 32px 64px;display:flex;flex-direction:column;gap:40px;min-width:0}

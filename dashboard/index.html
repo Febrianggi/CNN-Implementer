@@ -57,10 +57,6 @@ p{margin:0}
 .nav a:hover{background:rgba(255,255,255,.07)}
 .nav a.on{background:rgba(255,255,255,.12)}
 .nav svg{flex:none;opacity:.85}
-.rail-foot{margin-top:auto;display:flex;flex-direction:column;gap:12px;font-size:13px;color:var(--rail-muted)}
-.theme-btn{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:var(--rail-ink);
-  border-radius:var(--r-tile);padding:10px 12px;min-height:44px;cursor:pointer;text-align:left}
-.theme-btn:hover{background:rgba(255,255,255,.13)}
 .rail :focus-visible{outline-color:#9DBBFF}
 
 main{padding:28px 32px 64px;display:flex;flex-direction:column;gap:40px;min-width:0}
@@ -404,7 +400,7 @@ tr.grp.sel td{color:var(--accent);font-weight:600}
 .okey button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:600}
 .okey button[aria-pressed="true"] i{border-top:3px solid var(--accent)}
 .okey button:hover{border-color:var(--accent)}
-.lang-btn{text-decoration:none}
+.lang-item{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .tab{white-space:nowrap;flex:none}
 .rail-ds{display:flex;flex-direction:column;gap:8px;padding:0 4px}
 .rail-ds p{font-size:13px;color:var(--rail-muted);margin:0 8px}
@@ -418,16 +414,35 @@ tr.grp.sel td{color:var(--accent);font-weight:600}
 .brand{position:relative}
 .brand-text{min-width:0}
 [hidden]{display:none!important}
-/* header: menu (left) and theme (right) stay reachable whatever the sidebar does */
+/* header: menu (left) and frosted control pill (right) stay reachable whatever the sidebar does */
 .topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px 32px;background:var(--canvas);border-bottom:1px solid var(--line)}
 .topbar-title{font-weight:600;font-size:15px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .topbar-title small{font-weight:400;color:var(--muted);margin-left:8px}
-.menu-btn,.theme-toggle{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-tile);min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
-.menu-btn{width:44px;justify-content:center}
-.theme-toggle{padding:0 12px;font-weight:500}
-.menu-btn:hover,.theme-toggle:hover{border-color:var(--accent)}
-.theme-toggle[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
-.theme-toggle .sun{display:none}.theme-toggle[aria-pressed="true"] .sun{display:block}.theme-toggle[aria-pressed="true"] .moon{display:none}
+.menu-btn{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-tile);min-height:44px;width:44px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.menu-btn:hover{border-color:var(--accent)}
+.control-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 5px;border-radius:999px;background:rgba(235,236,233,.94);border:1px solid rgba(15,23,42,.14);box-shadow:0 2px 10px rgba(15,23,42,.08);transition:background-color .28s ease,border-color .28s ease}
+:root[data-theme="dark"] .control-pill{background:rgba(22,33,58,.92);border-color:rgba(255,255,255,.22);box-shadow:none}
+.control-pill .seg{display:inline-flex;border:0;border-radius:999px;gap:2px;background:transparent;padding:0}
+.control-pill .lang-item{min-height:40px;min-width:44px;padding:0 13px;border:0;border-radius:999px;background:transparent;color:#36414C;font-weight:700;font-size:13.5px;transition:background-color .22s ease,color .22s ease}
+.control-pill a.lang-item:hover{background:rgba(15,23,42,.08);color:#0F172A}
+.control-pill .lang-item[aria-current="page"]{background:#13213C;color:#fff;font-weight:800}
+:root[data-theme="dark"] .control-pill .lang-item{color:#B7C2D6}
+:root[data-theme="dark"] .control-pill a.lang-item:hover{background:rgba(255,255,255,.1);color:#fff}
+:root[data-theme="dark"] .control-pill .lang-item[aria-current="page"]{background:#E8ECF4;color:#0A1222}
+.theme-btn{position:relative;width:40px;height:40px;min-width:40px;min-height:40px;padding:0;border-radius:50%;border:1px solid rgba(15,23,42,.16);background:rgba(15,23,42,.055);color:#0F172A;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background-color .24s ease,border-color .24s ease,color .24s ease,transform .22s cubic-bezier(.34,1.56,.64,1)}
+.theme-btn:hover{background:rgba(15,23,42,.11);transform:scale(1.06)}
+.theme-btn:active{transform:scale(.94)}
+:root[data-theme="dark"] .theme-btn{border-color:rgba(255,255,255,.24);background:rgba(255,255,255,.08);color:#E8ECF4}
+:root[data-theme="dark"] .theme-btn:hover{background:rgba(255,255,255,.15)}
+.theme-btn::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid currentColor;opacity:0;pointer-events:none}
+.theme-btn.is-animating::after{animation:theme-ripple .46s ease-out}
+@keyframes theme-ripple{0%{transform:scale(.75);opacity:.5}100%{transform:scale(1.38);opacity:0}}
+.theme-icons{position:relative;width:20px;height:20px;display:block}
+.theme-icons svg{position:absolute;inset:0;width:20px;height:20px;transition:transform .42s cubic-bezier(.34,1.56,.64,1),opacity .24s ease}
+.theme-icons .icon-moon{opacity:1;transform:rotate(0deg) scale(1)}
+.theme-icons .icon-sun{opacity:0;transform:rotate(-90deg) scale(.42)}
+:root[data-theme="dark"] .theme-icons .icon-moon{opacity:0;transform:rotate(90deg) scale(.42)}
+:root[data-theme="dark"] .theme-icons .icon-sun{opacity:1;transform:rotate(0deg) scale(1)}
 .rail-close{display:none;background:transparent;border:1px solid rgba(255,255,255,.18);color:var(--rail-ink);border-radius:var(--r-tile);width:44px;height:44px;place-items:center;cursor:pointer;margin-left:auto;flex:none}
 .rail-close:hover{background:rgba(255,255,255,.1)}
 .scrim{position:fixed;inset:0;background:rgba(5,10,20,.5);z-index:40}
@@ -449,7 +464,8 @@ main section{scroll-margin-top:76px}
   .app.drawer-open .rail{transform:none;visibility:visible}
 }
 @media (max-width:860px) and (prefers-reduced-motion:reduce){.app .rail{transition:none}}
-@media (max-width:480px){.theme-toggle{width:44px;padding:0;justify-content:center}.theme-toggle span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.score .num{font-size:40px}}
+@media (prefers-reduced-motion:reduce){.control-pill,.control-pill .lang-item,.theme-btn,.theme-icons svg{transition:none!important;animation:none!important}}
+@media (max-width:480px){.score .num{font-size:40px}}
 </style>
 </head>
 <body>
@@ -476,16 +492,21 @@ main section{scroll-margin-top:76px}
         <button type="button" data-ds="fashion" aria-pressed="false">Fashion-MNIST</button>
       </div>
     </div>
-    <div class="rail-foot">
-      <a class="theme-btn lang-btn" href="index.id.html" lang="id" hreflang="id"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="9" r="7.2"/><path d="M1.8 9h14.4M9 1.8c2 2.2 2.9 4.6 2.9 7.2S11 14 9 16.2C7 14 6.1 11.6 6.1 9S7 4 9 1.8Z"/></svg><span>Bahasa Indonesia</span></a>
-    </div>
   </aside>
 
   <div class="main-col">
   <header class="topbar" id="topbar">
     <button class="menu-btn" id="menuBtn" type="button" aria-controls="sidebar" aria-expanded="true" aria-label="Close the side menu" title="Close the side menu"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 4.5h13M2.5 9h13M2.5 13.5h13"/></svg></button>
     <span class="topbar-title">CNN Explorer<small>MLP, CNN, EfficientNetV2B0</small></span>
-    <button class="theme-toggle" id="themeBtn" type="button" aria-pressed="false"><svg class="moon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 10.5A6.5 6.5 0 0 1 7.5 3a6.5 6.5 0 1 0 7.5 7.5Z"/></svg><svg class="sun" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><path d="M9 1.5v2M9 14.5v2M1.5 9h2M14.5 9h2M3.7 3.7l1.4 1.4M12.9 12.9l1.4 1.4M3.7 14.3l1.4-1.4M12.9 5.1l1.4-1.4"/></svg><span id="themeLbl">Dark mode</span></button>
+    <div class="control-pill">
+      <nav class="seg" aria-label="Bahasa / Language"><a class="lang-item" href="index.id.html" lang="id" hreflang="id">ID</a><span class="lang-item" aria-current="page">EN</span></nav>
+      <button class="theme-btn" id="themeBtn" type="button" aria-pressed="false" aria-label="Dark mode">
+        <span class="theme-icons" aria-hidden="true">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 14.4A8.5 8.5 0 0 1 9.6 3.8a8.5 8.5 0 1 0 10.6 10.6Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+        </span>
+      </button>
+    </div>
   </header>
   <main id="main">
     <div id="boot" class="loading" role="status">Loading test data and training results…</div>
@@ -1241,10 +1262,10 @@ MQ.addEventListener("change",initSidebar);
 
 /* ---------- theme (header, right) + nav ---------- */
 function setRamp(){$("#ramp").style.background=`linear-gradient(90deg,${css("--map0")},${css("--map1")},${css("--map2")})`;}
-function setTheme(t){document.documentElement.dataset.theme=t;$("#themeBtn").setAttribute("aria-pressed",t==="dark"?"true":"false");
+function setTheme(t){document.documentElement.dataset.theme=t;const b=$("#themeBtn");b.setAttribute("aria-pressed",t==="dark"?"true":"false");b.setAttribute("aria-label",LANG==="en"?(t==="dark"?"Light mode":"Dark mode"):(t==="dark"?"Mode terang":"Mode gelap"));
   try{localStorage.setItem("cnn-theme",t);}catch(e){}setRamp();
   if(D&&ENTC[S.ds]){buildStrip();renderFlow();renderTraining();renderGallery();renderCompare();labOnTheme();}}
-$("#themeBtn").onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+$("#themeBtn").onclick=()=>{const b=$("#themeBtn");setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");b.classList.remove("is-animating");void b.offsetWidth;b.classList.add("is-animating");};
 document.querySelectorAll(".flow-bar .seg button").forEach(b=>b.onclick=()=>{S.chMode=b.dataset.ch;
   document.querySelectorAll(".flow-bar .seg button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));closeDetail();renderFlow();});
 $("#cmpBtn").onclick=loadAll;
@@ -1279,7 +1300,7 @@ document.addEventListener("drop",ev=>{if(!hasFiles(ev))return;ev.preventDefault(
 (async()=>{
   initSidebar();
   let t="light";try{t=localStorage.getItem("cnn-theme")||t;}catch(e){}
-  document.documentElement.dataset.theme=t;$("#themeBtn").setAttribute("aria-pressed",t==="dark"?"true":"false");setRamp();
+  document.documentElement.dataset.theme=t;$("#themeBtn").setAttribute("aria-pressed",t==="dark"?"true":"false");$("#themeBtn").setAttribute("aria-label",LANG==="en"?(t==="dark"?"Light mode":"Dark mode"):(t==="dark"?"Mode terang":"Mode gelap"));setRamp();
   try{let d="cifar10";try{d=localStorage.getItem("cnn-dataset")||d;}catch(e){}if(!DSLIST.some(x=>x.key===d))d="cifar10";
     try{const mm=localStorage.getItem("cnn-model"),oo=localStorage.getItem("cnn-opt");if(MODELS.includes(mm))S.model=mm;if(oo)S.opt=oo;}catch(e){}
     S.ds=d;const [c]=await Promise.all([loadDS(d),loadExp(d)]);D=c.D;atlasCtx=c.atlasCtx;CLS=D.classes;buildEntries(d);
