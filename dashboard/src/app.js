@@ -504,7 +504,7 @@ function renderClassPanels(R){const pc=$("#pcls");pc.innerHTML="";
   const a1=hex(acc),z=hex(css("--surface")),bad=hex(css("--bad"));
   R.cm.forEach((row,i)=>{ct+=`<tr><th scope="row" style="text-align:right">${CLS[i]}</th>`;
     row.forEach((v,j)=>{const u=i===j?v/cmx:Math.min(1,v/150),e=i===j?a1:bad,c=[0,1,2].map(k=>Math.round(z[k]+(e[k]-z[k])*u)),fg=cmFg(c);
-      ct+=`<td style="background:rgb(${c})">${i!==j&&v>0?`<button type="button" data-t="${i}" data-p="${j}" aria-label="${L.cmAria(v,CLS[i],CLS[j])}" style="all:unset;cursor:pointer;display:block;width:100%;height:100%;color:${fg}">${v}</button>`:`<span style="color:${fg}">${v}</span>`}</td>`;});ct+="</tr>";});
+      ct+=`<td style="background:rgb(${c})">${i!==j&&v>0?`<button type="button" data-t="${i}" data-p="${j}" aria-label="${L.cmAria(v,CLS[i],CLS[j])}" style="all:unset;cursor:var(--cur-pointer);display:block;width:100%;height:100%;color:${fg}">${v}</button>`:`<span style="color:${fg}">${v}</span>`}</td>`;});ct+="</tr>";});
   $("#cm").innerHTML=ct+"</tbody></table>";
   $("#cm").querySelectorAll("button").forEach(b=>{b.addEventListener("focus",()=>b.style.outline="2px solid var(--accent)");b.addEventListener("blur",()=>b.style.outline="");
     b.onclick=()=>showInGallery(+b.dataset.t,+b.dataset.p);});}

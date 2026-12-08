@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-07 — Standardize topbar control pill and expand changelogs](#2026-12-07-standardize-topbar-control-pill-and-expand-changelogs)
+- [2026-12-08 — Convolution-kernel favicon and cursor](#2026-12-08-convolution-kernel-favicon-and-cursor)
+- [`cf4a147` · 2026-12-07 — Standardize topbar control pill and expand changelogs](#cf4a147-2026-12-07-standardize-topbar-control-pill-and-expand-changelogs)
 - [`ac47a99` · 2026-12-06 — Add bilingual per-commit changelogs and link from READMEs](#ac47a99-2026-12-06-add-bilingual-per-commit-changelogs-and-link-from-readmes)
 - [`586bffd` · 2026-11-30 — Remove dead dashboard code and CSS, fix build regex and file handles](#586bffd-2026-11-30-remove-dead-dashboard-code-and-css-fix-build-regex-and-file-handles)
 - [`cb2969c` · 2026-11-26 — Add key findings summary near top of bilingual README](#cb2969c-2026-11-26-add-key-findings-summary-near-top-of-bilingual-readme)
@@ -26,7 +27,30 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2026-12-07: Standardize topbar control pill and expand changelogs
+## 2026-12-08: Convolution-kernel favicon and cursor
+
+Replaced the plain blue square favicon with a 3 by 3 convolution kernel and added a matching cursor, edited in the sources and rebuilt with `build.py`.
+
+### What changed
+
+- **Favicon (`dashboard/src/head.html`):** kernel in activation blues on the navy rail colour.
+- **Custom cursor (`dashboard/src/base.css`, `dashboard/src/lab.css`, `dashboard/src/app.js`):** SVG data-URI cursor with a hover variant for links and buttons; text fields keep the text cursor and touch screens never show it.
+- **Build (`dashboard/index.html`, `dashboard/index.id.html`):** regenerated with `python dashboard/src/build.py`; the committed pages were first confirmed to rebuild byte for byte from the previous sources.
+
+### Changed files (8)
+
+- `M` `CHANGELOG.md` — Backfilled the previous commit hash and added this entry
+- `M` `CHANGELOG.id.md` — Backfilled the previous commit hash and added this entry (Indonesian)
+- `M` `dashboard/index.html` — Rebuilt English page
+- `M` `dashboard/index.id.html` — Rebuilt Indonesian page
+- `M` `dashboard/src/app.js` — Inline pointer uses the cursor variable
+- `M` `dashboard/src/base.css` — Kernel cursor variables; pointer rules use them
+- `M` `dashboard/src/head.html` — Kernel favicon
+- `M` `dashboard/src/lab.css` — Pointer rules use the cursor variable
+
+---
+
+## `cf4a147` (2026-12-07): Standardize topbar control pill and expand changelogs
 
 Replaced the separate sidebar language link and text-labeled theme toggle with a unified frosted topbar `.control-pill`, rebuilt both dashboard HTML pages, and overhauled the bilingual changelogs with a clickable table of contents, structured summaries, and per-file notes.
 

@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-07 — Menyeragamkan pil kontrol topbar dan memperluas catatan perubahan](#2026-12-07-menyeragamkan-pil-kontrol-topbar-dan-memperluas-catatan-perubahan)
+- [2026-12-08 — Favicon dan kursor kernel konvolusi](#2026-12-08-favicon-dan-kursor-kernel-konvolusi)
+- [`cf4a147` · 2026-12-07 — Menyeragamkan pil kontrol topbar dan memperluas catatan perubahan](#cf4a147-2026-12-07-menyeragamkan-pil-kontrol-topbar-dan-memperluas-catatan-perubahan)
 - [`ac47a99` · 2026-12-06 — Menambahkan catatan perubahan dwibahasa per commit dan menautkannya dari README](#ac47a99-2026-12-06-menambahkan-catatan-perubahan-dwibahasa-per-commit-dan-menautkannya-dari-readme)
 - [`586bffd` · 2026-11-30 — Menghapus kode dan CSS dashboard tak terpakai, memperbaiki regex build dan penanganan berkas](#586bffd-2026-11-30-menghapus-kode-dan-css-dashboard-tak-terpakai-memperbaiki-regex-build-dan-penanganan-berkas)
 - [`cb2969c` · 2026-11-26 — Menambahkan ringkasan temuan utama di bagian atas README dwibahasa](#cb2969c-2026-11-26-menambahkan-ringkasan-temuan-utama-di-bagian-atas-readme-dwibahasa)
@@ -26,7 +27,30 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ---
 
-## 2026-12-07: Menyeragamkan pil kontrol topbar dan memperluas catatan perubahan
+## 2026-12-08: Favicon dan kursor kernel konvolusi
+
+Mengganti favicon kotak biru polos dengan kernel konvolusi 3 kali 3 dan menambahkan kursor yang serasi, diubah di sumber lalu dibangun ulang dengan `build.py`.
+
+### Ringkasan perubahan
+
+- **Favicon (`dashboard/src/head.html`):** kernel berwarna biru aktivasi di atas warna navy rail.
+- **Kursor kustom (`dashboard/src/base.css`, `dashboard/src/lab.css`, `dashboard/src/app.js`):** kursor SVG data-URI dengan varian hover untuk tautan dan tombol; kolom teks tetap memakai kursor teks dan layar sentuh tidak menampilkannya.
+- **Build (`dashboard/index.html`, `dashboard/index.id.html`):** dibangun ulang dengan `python dashboard/src/build.py`; halaman yang sudah di-commit lebih dulu dipastikan terbangun ulang identik dari sumber sebelumnya.
+
+### Berkas berubah (8)
+
+- `M` `CHANGELOG.md` — Mengisi hash commit sebelumnya dan menambahkan entri ini
+- `M` `CHANGELOG.id.md` — Mengisi hash commit sebelumnya dan menambahkan entri ini (bahasa Indonesia)
+- `M` `dashboard/index.html` — Halaman bahasa Inggris dibangun ulang
+- `M` `dashboard/index.id.html` — Halaman bahasa Indonesia dibangun ulang
+- `M` `dashboard/src/app.js` — Pointer inline memakai variabel kursor
+- `M` `dashboard/src/base.css` — Variabel kursor kernel; aturan pointer memakainya
+- `M` `dashboard/src/head.html` — Favicon kernel
+- `M` `dashboard/src/lab.css` — Aturan pointer memakai variabel kursor
+
+---
+
+## `cf4a147` (2026-12-07): Menyeragamkan pil kontrol topbar dan memperluas catatan perubahan
 
 Mengganti tautan bahasa di sidebar dan tombol tema berlabel teks menjadi satu `.control-pill` topbar bergaya seragam, membangun ulang kedua halaman HTML dashboard, serta merombak catatan perubahan dwibahasa dengan daftar isi dapat diklik, ringkasan terstruktur, dan keterangan per berkas.
 
