@@ -10,6 +10,10 @@ There is no server: the CNN runs in your browser, and nothing you upload leaves 
 
 ![Test accuracy of every trained model](docs/screenshots/en/accuracy.png)
 
+In `results/controlled_runs.csv`, `epoch10` always scores the weights saved at epoch 10. Its best epoch and validation macro-F1 use epochs 1–10 only. Training time sums the rounded epoch durations through that checkpoint. Selected runs report the whole run time.
+
+Use `y_pred` in each `test_predictions.npz` for the final class. Rounding probabilities to float16 can tie two classes. Accept a different argmax only if the stored class probability equals the rounded maximum exactly. All 51 differences among 600,000 predictions meet this rule.
+
 ## What is this for?
 
 A CNN is often explained with diagrams of boxes and arrows. This page shows the real thing: actual feature maps and kernels from trained models, computed live for the image you choose. It is built for students and anyone learning how CNNs work, and it answers four questions:

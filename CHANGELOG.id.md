@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-08 — Favicon dan kursor kernel konvolusi](#2026-12-08-favicon-dan-kursor-kernel-konvolusi)
+- [2026-12-12: Melaporkan validasi dan waktu CNN per checkpoint](#2026-12-12-melaporkan-validasi-dan-waktu-cnn-per-checkpoint)
+- [`f7adfef` · 2026-12-08 — Favicon dan kursor kernel konvolusi](#f7adfef-2026-12-08-favicon-dan-kursor-kernel-konvolusi)
 - [`cf4a147` · 2026-12-07 — Menyeragamkan pil kontrol topbar dan memperluas catatan perubahan](#cf4a147-2026-12-07-menyeragamkan-pil-kontrol-topbar-dan-memperluas-catatan-perubahan)
 - [`ac47a99` · 2026-12-06 — Menambahkan catatan perubahan dwibahasa per commit dan menautkannya dari README](#ac47a99-2026-12-06-menambahkan-catatan-perubahan-dwibahasa-per-commit-dan-menautkannya-dari-readme)
 - [`586bffd` · 2026-11-30 — Menghapus kode dan CSS dashboard tak terpakai, memperbaiki regex build dan penanganan berkas](#586bffd-2026-11-30-menghapus-kode-dan-css-dashboard-tak-terpakai-memperbaiki-regex-build-dan-penanganan-berkas)
@@ -27,7 +28,30 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ---
 
-## 2026-12-08: Favicon dan kursor kernel konvolusi
+## 2026-12-12: Melaporkan validasi dan waktu CNN per checkpoint
+
+Laporan epoch ke-10 hanya memakai sepuluh epoch awal. Prediksi tersimpan dan skor uji tetap.
+
+### Ringkasan perubahan
+
+- **Metode (`src/experiments.py`)** Mencari nilai validasi terbaik dan menjumlahkan durasi hingga checkpoint.
+- **Interpretasi (`README.id.md`)** Menggunakan kelas tersimpan ketika probabilitas hasil pembulatan seri.
+
+<details><summary>Berkas berubah (9)</summary>
+
+- `M` `CHANGELOG.id.md` — Mencatat revisi ini dan menautkan commit sebelumnya.
+- `M` `CHANGELOG.md` — Mencatat revisi ini dan menautkan commit sebelumnya.
+- `M` `README.id.md` — Menggunakan kelas tersimpan ketika probabilitas hasil pembulatan seri.
+- `M` `README.md` — Menggunakan kelas tersimpan ketika probabilitas hasil pembulatan seri.
+- `M` `dashboard/data/cifar10/experiments.json` — Memperbarui metadata checkpoint tanpa pelatihan ulang.
+- `M` `dashboard/data/fashion/experiments.json` — Memperbarui metadata checkpoint tanpa pelatihan ulang.
+- `M` `results/controlled_runs.csv` — Memperbarui metadata checkpoint tanpa pelatihan ulang.
+- `M` `src/experiments.py` — Mencari nilai validasi terbaik dan menjumlahkan durasi hingga checkpoint.
+- `M` `src/export_experiments.py` — Mencari nilai validasi terbaik dan menjumlahkan durasi hingga checkpoint.
+
+</details>
+
+## `f7adfef` (2026-12-08): Favicon dan kursor kernel konvolusi
 
 Mengganti favicon kotak biru polos dengan kernel konvolusi 3 kali 3 dan menambahkan kursor yang serasi, diubah di sumber lalu dibangun ulang dengan `build.py`.
 

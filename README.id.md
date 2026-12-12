@@ -10,6 +10,10 @@ Tidak ada server: CNN berjalan di browser-mu, dan gambar yang kamu unggah tidak 
 
 ![Akurasi uji semua model yang sudah dilatih](docs/screenshots/id/accuracy.png)
 
+Pada `results/controlled_runs.csv`, `epoch10` memakai bobot epoch ke-10. Epoch terbaik dan macro-F1 validasi terbaiknya hanya memakai epoch 1–10. Waktu latih menjumlahkan durasi tiap epoch yang sudah dibulatkan sampai titik itu. Baris model terpilih mencatat durasi seluruh pelatihan.
+
+Gunakan `y_pred` pada `test_predictions.npz` sebagai kelas akhir. Pembulatan probabilitas ke float16 dapat membuat dua kelas seri. Terima perbedaan argmax hanya jika probabilitas kelas tersimpan tepat sama dengan maksimum setelah pembulatan. Semua 51 perbedaan dari 600.000 prediksi memenuhi syarat ini.
+
 ## Untuk apa ini?
 
 CNN biasanya dijelaskan dengan diagram kotak dan panah. Halaman ini memperlihatkan wujud aslinya: feature map dan kernel dari model yang benar-benar dilatih, dihitung langsung untuk gambar yang kamu pilih. Halaman ini dibuat untuk mahasiswa dan siapa saja yang sedang belajar cara kerja CNN, dan menjawab empat pertanyaan:

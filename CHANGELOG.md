@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-08 — Convolution-kernel favicon and cursor](#2026-12-08-convolution-kernel-favicon-and-cursor)
+- [2026-12-12: Report CNN validation and timing at each checkpoint](#2026-12-12-report-cnn-validation-and-timing-at-each-checkpoint)
+- [`f7adfef` · 2026-12-08 — Convolution-kernel favicon and cursor](#f7adfef-2026-12-08-convolution-kernel-favicon-and-cursor)
 - [`cf4a147` · 2026-12-07 — Standardize topbar control pill and expand changelogs](#cf4a147-2026-12-07-standardize-topbar-control-pill-and-expand-changelogs)
 - [`ac47a99` · 2026-12-06 — Add bilingual per-commit changelogs and link from READMEs](#ac47a99-2026-12-06-add-bilingual-per-commit-changelogs-and-link-from-readmes)
 - [`586bffd` · 2026-11-30 — Remove dead dashboard code and CSS, fix build regex and file handles](#586bffd-2026-11-30-remove-dead-dashboard-code-and-css-fix-build-regex-and-file-handles)
@@ -27,7 +28,30 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2026-12-08: Convolution-kernel favicon and cursor
+## 2026-12-12: Report CNN validation and timing at each checkpoint
+
+Epoch 10 reports only the first ten epochs. Stored predictions and test scores are unchanged.
+
+### What changed
+
+- **Method (`src/experiments.py`)** Find the best validation score and sum epoch durations only through the snapshot.
+- **Interpretation (`README.md`)** Use the archived class when rounding probabilities produces a tie.
+
+<details><summary>Changed files (9)</summary>
+
+- `M` `CHANGELOG.id.md` — Record this revision and link the preceding commit.
+- `M` `CHANGELOG.md` — Record this revision and link the preceding commit.
+- `M` `README.id.md` — Use the archived class when rounding probabilities produces a tie.
+- `M` `README.md` — Use the archived class when rounding probabilities produces a tie.
+- `M` `dashboard/data/cifar10/experiments.json` — Refresh the snapshot metadata without retraining.
+- `M` `dashboard/data/fashion/experiments.json` — Refresh the snapshot metadata without retraining.
+- `M` `results/controlled_runs.csv` — Refresh the snapshot metadata without retraining.
+- `M` `src/experiments.py` — Find the best validation score and sum epoch durations only through the snapshot.
+- `M` `src/export_experiments.py` — Find the best validation score and sum epoch durations only through the snapshot.
+
+</details>
+
+## `f7adfef` (2026-12-08): Convolution-kernel favicon and cursor
 
 Replaced the plain blue square favicon with a 3 by 3 convolution kernel and added a matching cursor, edited in the sources and rebuilt with `build.py`.
 

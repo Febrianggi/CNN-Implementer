@@ -594,16 +594,22 @@ def cmd_report(args):
             if tag is None:
                 continue
             m = json.loads((meta.parent / tag / "metrics.json").read_text(encoding="utf-8"))
+            history = json.loads((meta.parent / "history.json").read_text(encoding="utf-8"))
+            if tag:
+                history = [e for e in history if e["epoch"] <= info["snapshot_epoch"]]
+                if not history or history[-1]["epoch"] != info["snapshot_epoch"]:
+                    raise ValueError(f"Missing snapshot history for {meta}")
+            best = max(history, key=lambda e: e["val_macro_f1"]) if tag else None
             rows.append({"study": info["study"], "dataset": info["dataset"], "model": info["model"],
                          "optimizer": info["optimizer"], "checkpoint": tag or "best-val-macro-f1",
                          "seed": info["seed"], "n_train": info["n_train"],
                          "input_size": info["recipe"].get("input_size", DATASETS[info["dataset"]]["shape"][0]),
                          # global epoch numbers (EfficientNet: 2 warm-up epochs, then fine-tuning)
-                         "epochs_total": len(json.loads((meta.parent / "history.json").read_text(encoding="utf-8"))) if not tag else info["snapshot_epoch"],
-                         "best_epoch": info.get("best_epoch") if not tag else info.get("snapshot_epoch"),
-                         "best_val_macro_f1": info.get("best_val_macro_f1"),
+                         "epochs_total": len(history),
+                         "best_epoch": best["epoch"] if tag else info.get("best_epoch"),
+                         "best_val_macro_f1": best["val_macro_f1"] if tag else info.get("best_val_macro_f1"),
                          "test_accuracy": m["test_accuracy"], "test_macro_f1": m["test_macro_f1"],
-                         "train_seconds": info["train_seconds"]})
+                         "train_seconds": round(sum(e["seconds"] for e in history), 1) if tag else info["train_seconds"]})
     if not rows:
         print("no evaluated runs")
         return

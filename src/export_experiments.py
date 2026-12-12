@@ -143,6 +143,7 @@ def controlled(ds, yte, out_dir):
             se = info["snapshot_epoch"]
             variants.append((f"epoch{se}", f"{info['optimizer']}-e{se}", hist[:se], se))
         for tag, opt, history, best in variants:
+            peak = max(history, key=lambda e: e["val_macro_f1"]) if tag else None
             z = np.load(meta.parent / tag / "test_predictions.npz")
             m = json.loads((meta.parent / tag / "metrics.json").read_text(encoding="utf-8"))
             assert np.array_equal(z["ids"], np.arange(10000)) and np.array_equal(z["y_true"], yte)
@@ -161,12 +162,12 @@ def controlled(ds, yte, out_dir):
             runs.append({"key": key, "study": info["study"], "model": info["model"], "opt": opt,
                          "seed": info["seed"], "status": "complete", "acc": round(acc, 6), "f1": round(f1, 6),
                          # epochs are counted globally: for EfficientNet the two warm-up epochs come first
-                         "epochs_run": len(history), "best_epoch": best,
-                         "best_val_f1": None if tag else info.get("best_val_macro_f1"),
+                         "epochs_run": len(history), "best_epoch": peak["epoch"] if tag else best,
+                         "best_val_f1": peak["val_macro_f1"] if tag else info.get("best_val_macro_f1"),
                          "n_train": info["n_train"], "n_val": info["n_val"],
                          "input": r.get("input_size", DATASETS[ds]["shape"][0]),
                          "selection": f"fixed epoch {best}" if tag else "best validation macro-F1",
-                         "warmup_epochs": info.get("warmup_epochs"), "train_seconds": info["train_seconds"],
+                         "warmup_epochs": info.get("warmup_epochs"), "train_seconds": round(sum(e["seconds"] for e in history), 1) if tag else info["train_seconds"],
                          "browser": False})
     for r in runs:
         r["file"] = dashboard_file(r, runs)
