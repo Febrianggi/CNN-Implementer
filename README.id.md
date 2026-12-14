@@ -297,6 +297,7 @@ Sitasi:
 ├── docs/screenshots/           gambar untuk README ini
 ├── CHANGELOG.md                riwayat perubahan per commit (English)
 ├── CHANGELOG.id.md             riwayat perubahan per commit (Bahasa Indonesia)
+├── LICENSE                     Lisensi MIT untuk kode
 └── requirements.txt
 ```
 
@@ -407,3 +408,7 @@ Versi yang dipakai: Python 3.13, TensorFlow 2.21, Keras 3.15, NumPy 2.5, Pillow 
 ## Pembuat
 
 Febrianggi Caesar Immanuel, Statistika, Universitas Padjadjaran. GitHub: [@Febrianggi](https://github.com/Febrianggi)
+
+## Lisensi
+
+Kode di repositori ini dirilis dengan [Lisensi MIT](LICENSE). Data, gambar, dan pustaka dari sumber lain tetap mengikuti lisensi dan ketentuan masing-masing.

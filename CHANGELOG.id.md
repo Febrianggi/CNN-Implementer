@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-12: Melaporkan validasi dan waktu CNN per checkpoint](#2026-12-12-melaporkan-validasi-dan-waktu-cnn-per-checkpoint)
+- [2026-12-14: Menambahkan Lisensi MIT](#2026-12-14-menambahkan-lisensi-mit)
+- [`5d05669` (2026-12-12): Melaporkan validasi dan waktu CNN per checkpoint](#5d05669-2026-12-12-melaporkan-validasi-dan-waktu-cnn-per-checkpoint)
 - [`f7adfef` · 2026-12-08 — Favicon dan kursor kernel konvolusi](#f7adfef-2026-12-08-favicon-dan-kursor-kernel-konvolusi)
 - [`cf4a147` · 2026-12-07 — Menyeragamkan pil kontrol topbar dan memperluas catatan perubahan](#cf4a147-2026-12-07-menyeragamkan-pil-kontrol-topbar-dan-memperluas-catatan-perubahan)
 - [`ac47a99` · 2026-12-06 — Menambahkan catatan perubahan dwibahasa per commit dan menautkannya dari README](#ac47a99-2026-12-06-menambahkan-catatan-perubahan-dwibahasa-per-commit-dan-menautkannya-dari-readme)
@@ -28,7 +29,21 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ---
 
-## 2026-12-12: Melaporkan validasi dan waktu CNN per checkpoint
+## 2026-12-14: Menambahkan Lisensi MIT
+
+Menambahkan Lisensi MIT untuk kode, sehingga orang lain boleh memakainya ulang asalkan pemberitahuan hak cipta tetap disertakan. Kedua README kini punya bagian Lisensi, yang juga menyebutkan bahwa data, gambar, dan pustaka dari sumber lain tetap mengikuti ketentuan masing-masing.
+
+### Berkas berubah (5)
+
+- `A` `LICENSE` — Teks Lisensi MIT beserta pemegang hak cipta
+- `M` `README.md` — Menambahkan bagian License dan mencantumkan `LICENSE` di struktur repositori
+- `M` `README.id.md` — Perubahan yang sama dalam bahasa Indonesia
+- `M` `CHANGELOG.md` — Mengisi hash commit sebelumnya dan menambahkan entri ini
+- `M` `CHANGELOG.id.md` — Perubahan yang sama dalam bahasa Indonesia
+
+---
+
+## `5d05669` (2026-12-12): Melaporkan validasi dan waktu CNN per checkpoint
 
 Laporan epoch ke-10 hanya memakai sepuluh epoch awal. Prediksi tersimpan dan skor uji tetap.
 

@@ -298,6 +298,7 @@ Citations:
 ├── docs/screenshots/           images used in this README
 ├── CHANGELOG.md                commit-by-commit change history (English)
 ├── CHANGELOG.id.md             commit-by-commit change history (Bahasa Indonesia)
+├── LICENSE                     MIT License for the code
 └── requirements.txt
 ```
 
@@ -408,3 +409,7 @@ Versions used: Python 3.13, TensorFlow 2.21, Keras 3.15, NumPy 2.5, Pillow 12.3.
 ## Author
 
 Febrianggi Caesar Immanuel, Statistics, Universitas Padjadjaran. GitHub: [@Febrianggi](https://github.com/Febrianggi)
+
+## License
+
+The code in this repository is released under the [MIT License](LICENSE). Data, images, and libraries from other sources keep their own licenses and terms.

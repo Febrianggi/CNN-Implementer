@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-12: Report CNN validation and timing at each checkpoint](#2026-12-12-report-cnn-validation-and-timing-at-each-checkpoint)
+- [2026-12-14: Add MIT License](#2026-12-14-add-mit-license)
+- [`5d05669` (2026-12-12): Report CNN validation and timing at each checkpoint](#5d05669-2026-12-12-report-cnn-validation-and-timing-at-each-checkpoint)
 - [`f7adfef` · 2026-12-08 — Convolution-kernel favicon and cursor](#f7adfef-2026-12-08-convolution-kernel-favicon-and-cursor)
 - [`cf4a147` · 2026-12-07 — Standardize topbar control pill and expand changelogs](#cf4a147-2026-12-07-standardize-topbar-control-pill-and-expand-changelogs)
 - [`ac47a99` · 2026-12-06 — Add bilingual per-commit changelogs and link from READMEs](#ac47a99-2026-12-06-add-bilingual-per-commit-changelogs-and-link-from-readmes)
@@ -28,7 +29,21 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2026-12-12: Report CNN validation and timing at each checkpoint
+## 2026-12-14: Add MIT License
+
+Added an MIT License for the code, so others may reuse it as long as the copyright notice stays with it. Both READMEs now have a License section, which also says that data, images, and libraries from other sources keep their own terms.
+
+### Changed files (5)
+
+- `A` `LICENSE` — MIT License text with the copyright holders
+- `M` `README.md` — Added the License section and listed `LICENSE` in the repository structure
+- `M` `README.id.md` — Same changes in Indonesian
+- `M` `CHANGELOG.md` — Backfilled the previous commit hash and added this entry
+- `M` `CHANGELOG.id.md` — Same changes in Indonesian
+
+---
+
+## `5d05669` (2026-12-12): Report CNN validation and timing at each checkpoint
 
 Epoch 10 reports only the first ten epochs. Stored predictions and test scores are unchanged.
 
