@@ -1,6 +1,6 @@
 # CNN Optimizer Explorer
 
-**English** | [Bahasa Indonesia](README.id.md)
+**English** | [Bahasa Indonesia](docs/README.id.md)
 
 An interactive web page that opens up a small convolutional neural network (CNN) and shows what it does with an image, layer by layer. You can switch between two datasets (CIFAR-10 photos and Fashion-MNIST clothing) and eight optimizers, upload your own picture, and see where the model gets things right and wrong. A second part compares three architectures, a plain MLP, the small CNN, and a pretrained EfficientNetV2B0, under one controlled protocol: the same data split, paired seeds, and checkpoints chosen on validation macro-F1.
 
@@ -148,14 +148,14 @@ The historical sweep below compares optimizers with one seed and no checkpoint s
 
 ### Protocol
 
-- **Data.** Official CIFAR-10 and Fashion-MNIST files. One stratified 90/10 train/validation split per dataset ([`experiments/splits/`](experiments/splits/), split seed 2026) shared by every model, optimizer and seed. The official 10,000-image test set is untouched until evaluation.
+- **Data.** Official CIFAR-10 and Fashion-MNIST files. One stratified 90/10 train/validation split per dataset ([`experiments/splits/`](experiments/splits), split seed 2026) shared by every model, optimizer and seed. The official 10,000-image test set is untouched until evaluation.
 - **Seeds 1, 2, 3, paired.** Seed *s* fixes the initial weights, the shuffling, and the dropout and augmentation streams. The three EfficientNet fine-tuning branches of a seed start from the same warm-up checkpoint (checked by weight hash) with the same random stream, so they differ only in the optimizer.
 - **Selection.** The checkpoint with the highest validation macro-F1 (early stopping, patience 5). The test set is evaluated once per finished run by a separate `evaluate` step and is never used to choose anything.
 - **Tuning budget: none.** One configuration per model, as specified up front. The only things chosen on validation data are the checkpoint epoch and, for EfficientNet, which fine-tuning branch to prefer.
 - **MLP and CNN.** The historical architectures, Adam (learning rate 0.001), batch 128, up to 40 epochs. Each run also saves its epoch-10 weights, so *stopped at epoch 10* is a paired baseline: same split, same seed, only the training length differs. That Adam CNN at epoch 10 is the **initial CNN** every Δ below is measured against.
 - **EfficientNetV2B0.** The recipe in [The models](#the-models): 2 warm-up epochs with Adam and a frozen backbone, then three fresh-optimizer branches (Adam, AdamW, Nadam).
 - **Small subset.** 300 training and 150 validation images per class (3,000 and 1,500), drawn from the same split, with the same seeds. MLP and CNN were run on it too, so EfficientNet can be compared with them on equal data.
-- **Recorded per run** ([`experiments/runs/`](experiments/runs/)): dataset, model, fine-tuning optimizer, seed and phase; split hashes; the warm-up hash a branch started from; input size and pretraining source; per-epoch training and validation loss and accuracy and validation macro-F1; chosen and last epoch; test predictions with official test IDs, ground truth and class order; confusion matrix, test accuracy and macro-F1. [`src/check_experiments.py`](src/check_experiments.py) recomputes all of it from the saved predictions.
+- **Recorded per run** ([`experiments/runs/`](experiments/runs)): dataset, model, fine-tuning optimizer, seed and phase; split hashes; the warm-up hash a branch started from; input size and pretraining source; per-epoch training and validation loss and accuracy and validation macro-F1; chosen and last epoch; test predictions with official test IDs, ground truth and class order; confusion matrix, test accuracy and macro-F1. [`src/check_experiments.py`](src/check_experiments.py) recomputes all of it from the saved predictions.
 
 ### Results: full training split, 3 seeds
 
@@ -241,7 +241,7 @@ Accuracy on each dataset's 10,000 test images. One seed and 10 epochs per run, n
 | Adagrad | 73.82% | 80.03% | −6.21 pts |
 | Adadelta | 50.41% | 66.55% | −16.14 pts |
 
-Test loss, best validation accuracy, the train−validation gap, and training time for all 32 runs are in [`results/`](results/).
+Test loss, best validation accuracy, the train−validation gap, and training time for all 32 runs are in [`results/`](results).
 
 What stands out:
 
@@ -295,14 +295,16 @@ Citations:
 │   ├── cnn_optimizers.ipynb    the historical training, step by step with explanations
 │   └── model_comparison.ipynb  MLP vs CNN vs EfficientNetV2B0, the controlled experiments on Colab
 ├── results/                    results tables (historical and controlled) and training histories
-├── docs/screenshots/           images used in this README
-├── CHANGELOG.md                commit-by-commit change history (English)
-├── CHANGELOG.id.md             commit-by-commit change history (Bahasa Indonesia)
+├── docs/
+│   ├── screenshots/            images used in this README
+│   ├── README.id.md            Indonesian README
+│   ├── CHANGELOG.md            commit-by-commit change history (English)
+│   └── CHANGELOG.id.md         commit-by-commit change history (Bahasa Indonesia)
 ├── LICENSE                     MIT License for the code
 └── requirements.txt
 ```
 
-See [`CHANGELOG.md`](CHANGELOG.md) ([Bahasa Indonesia](CHANGELOG.id.md)) for the full commit history.
+See [`docs/CHANGELOG.md`](docs/CHANGELOG.md) ([Bahasa Indonesia](docs/CHANGELOG.id.md)) for the full commit history.
 
 ## Run it yourself
 
@@ -379,7 +381,7 @@ python src/export_effnet_onnx.py   # needs the checkpoints and: pip install tf2o
 
 ### Use the trained models
 
-The 32 models behind the dashboard are in [`models/`](models/), saved as weights without optimizer state (about 1 to 3 MB each). Each comes with a `.history.json` holding its per-epoch training curves, test accuracy, and training time.
+The 32 models behind the dashboard are in [`models/`](models), saved as weights without optimizer state (about 1 to 3 MB each). Each comes with a `.history.json` holding its per-epoch training curves, test accuracy, and training time.
 
 ```python
 import keras

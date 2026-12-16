@@ -1,6 +1,6 @@
 # CNN Optimizer Explorer
 
-[English](README.md) | **Bahasa Indonesia**
+[English](../README.md) | **Bahasa Indonesia**
 
 Halaman web interaktif yang membuka isi sebuah *convolutional neural network* (CNN) kecil dan memperlihatkan apa yang dilakukannya terhadap gambar, layer demi layer. Kamu bisa berpindah antara dua dataset (foto CIFAR-10 dan pakaian Fashion-MNIST) dan delapan optimizer, mengunggah gambar sendiri, dan melihat di mana model menebak dengan benar maupun salah. Bagian kedua membandingkan tiga arsitektur, yaitu MLP biasa, CNN kecil, dan EfficientNetV2B0 hasil pretraining, dengan satu protokol terkontrol: split data yang sama, seed berpasangan, dan checkpoint yang dipilih dengan macro-F1 validasi.
 
@@ -8,7 +8,7 @@ Halaman web interaktif yang membuka isi sebuah *convolutional neural network* (C
 
 Tidak ada server: CNN berjalan di browser-mu, dan gambar yang kamu unggah tidak keluar dari komputermu. Prediksi uji model lain dihitung di Python lalu dimuat dari berkas.
 
-![Akurasi uji semua model yang sudah dilatih](docs/screenshots/id/accuracy.png)
+![Akurasi uji semua model yang sudah dilatih](screenshots/id/accuracy.png)
 
 Pada `results/controlled_runs.csv`, `epoch10` memakai bobot epoch ke-10. Epoch terbaik dan macro-F1 validasi terbaiknya hanya memakai epoch 1–10. Waktu latih menjumlahkan durasi tiap epoch yang sudah dibulatkan sampai titik itu. Baris model terpilih mencatat durasi seluruh pelatihan.
 
@@ -55,19 +55,19 @@ Di layar lebar, sidebar terbuka secara bawaan dan konten melebar saat sidebar di
 
 | Akurasi semua model yang sudah dilatih | Prediksi EfficientNetV2B0 di browser |
 |---|---|
-| ![Akurasi dan peringkat](docs/screenshots/id/accuracy.png) | ![EfficientNetV2B0 dipilih](docs/screenshots/id/effnet.png) |
+| ![Akurasi dan peringkat](screenshots/id/accuracy.png) | ![EfficientNetV2B0 dipilih](screenshots/id/effnet.png) |
 
 | Alur jaringan (MLP) | Hasil uji dibandingkan dengan model lain |
 |---|---|
-| ![Alur jaringan MLP](docs/screenshots/id/mlp.png) | ![Galeri dengan pembanding](docs/screenshots/id/gallery.png) |
+| ![Alur jaringan MLP](screenshots/id/mlp.png) | ![Galeri dengan pembanding](screenshots/id/gallery.png) |
 
 | Panel masukan: gambar buatan, prapemrosesannya, dan feature map di bawahnya | Evaluasi langsung pada sampel impor |
 |---|---|
-| ![Panel masukan dan alur jaringan](docs/screenshots/id/lab.png) | ![Evaluasi langsung](docs/screenshots/id/evaluation.png) |
+| ![Panel masukan dan alur jaringan](screenshots/id/lab.png) | ![Evaluasi langsung](screenshots/id/evaluation.png) |
 
 | Detail model | Mode gelap, ponsel |
 |---|---|
-| ![Detail model](docs/screenshots/id/detail.png) | ![Ponsel dalam mode gelap](docs/screenshots/id/mobile.png) |
+| ![Detail model](screenshots/id/detail.png) | ![Ponsel dalam mode gelap](screenshots/id/mobile.png) |
 
 ## Cara kerjanya
 
@@ -148,14 +148,14 @@ Sapuan historis di bawah membandingkan optimizer dengan satu seed dan tanpa pemi
 
 ### Protokol
 
-- **Data.** Berkas resmi CIFAR-10 dan Fashion-MNIST. Satu split train/validasi 90/10 terstratifikasi per dataset ([`experiments/splits/`](experiments/splits/), seed split 2026) yang dipakai bersama oleh setiap model, optimizer, dan seed. Test set resmi 10.000 citra tidak disentuh sampai evaluasi.
+- **Data.** Berkas resmi CIFAR-10 dan Fashion-MNIST. Satu split train/validasi 90/10 terstratifikasi per dataset ([`experiments/splits/`](../experiments/splits), seed split 2026) yang dipakai bersama oleh setiap model, optimizer, dan seed. Test set resmi 10.000 citra tidak disentuh sampai evaluasi.
 - **Seed 1, 2, 3, berpasangan.** Seed *s* menetapkan bobot awal, urutan acak data, serta aliran acak dropout dan augmentasi. Tiga cabang fine-tuning EfficientNet dari satu seed berangkat dari checkpoint warm-up yang sama (dicek dengan hash bobot) dengan aliran acak yang sama, jadi bedanya hanya optimizer.
 - **Pemilihan.** Checkpoint dengan macro-F1 validasi tertinggi (early stopping, patience 5). Test set dievaluasi sekali per run yang selesai lewat langkah `evaluate` terpisah dan tidak pernah dipakai untuk memilih apa pun.
 - **Anggaran tuning: nol.** Satu konfigurasi per model, sesuai yang ditetapkan di awal. Yang dipilih dengan data validasi hanya epoch checkpoint dan, untuk EfficientNet, cabang fine-tuning mana yang diutamakan.
 - **MLP dan CNN.** Arsitektur historis, Adam (learning rate 0,001), batch 128, maksimal 40 epoch. Setiap run juga menyimpan bobot epoch 10, jadi *berhenti di epoch 10* adalah pembanding berpasangan: split sama, seed sama, hanya lama training yang berbeda. CNN–Adam di epoch 10 itulah **CNN awal** yang menjadi acuan semua Δ di bawah.
 - **EfficientNetV2B0.** Resep di [Model](#model): 2 epoch warm-up dengan Adam dan backbone dibekukan, lalu tiga cabang dengan optimizer baru (Adam, AdamW, Nadam).
 - **Subset kecil.** 300 citra latih dan 150 citra validasi per kelas (3.000 dan 1.500), diambil dari split yang sama, dengan seed yang sama. MLP dan CNN juga dijalankan di subset ini, agar EfficientNet bisa dibandingkan dengan data yang setara.
-- **Yang dicatat per run** ([`experiments/runs/`](experiments/runs/)): dataset, model, optimizer fine-tuning, seed, dan fase; hash split; hash warm-up tempat cabang berangkat; ukuran input dan sumber pretraining; loss dan akurasi train serta validasi dan macro-F1 validasi per epoch; epoch terpilih dan terakhir; prediksi uji dengan ID uji resmi, ground truth, dan urutan kelas; confusion matrix, akurasi uji, dan macro-F1. [`src/check_experiments.py`](src/check_experiments.py) menghitung ulang semuanya dari prediksi yang tersimpan.
+- **Yang dicatat per run** ([`experiments/runs/`](../experiments/runs)): dataset, model, optimizer fine-tuning, seed, dan fase; hash split; hash warm-up tempat cabang berangkat; ukuran input dan sumber pretraining; loss dan akurasi train serta validasi dan macro-F1 validasi per epoch; epoch terpilih dan terakhir; prediksi uji dengan ID uji resmi, ground truth, dan urutan kelas; confusion matrix, akurasi uji, dan macro-F1. [`src/check_experiments.py`](../src/check_experiments.py) menghitung ulang semuanya dari prediksi yang tersimpan.
 
 ### Hasil: seluruh split latih, 3 seed
 
@@ -241,7 +241,7 @@ Akurasi pada 10.000 citra uji masing-masing dataset.
 | Adagrad | 73,82% | 80,03% | −6,21 poin |
 | Adadelta | 50,41% | 66,55% | −16,14 poin |
 
-Loss uji, akurasi validasi terbaik, selisih train−validasi, dan waktu latih untuk ke-32 run ada di [`results/`](results/).
+Loss uji, akurasi validasi terbaik, selisih train−validasi, dan waktu latih untuk ke-32 run ada di [`results/`](../results).
 
 Yang menonjol:
 
@@ -259,7 +259,7 @@ Yang menonjol:
 | CIFAR-10 dalam bentuk berkas gambar | https://github.com/YoongiKim/CIFAR-10-images | Salinan yang dipakai sapuan historis CIFAR-10 |
 | Fashion-MNIST | https://github.com/zalandoresearch/fashion-mnist | 70.000 citra grayscale, 28 × 28, 10 kelas (60.000 latih, 10.000 uji) |
 
-Sapuan historis CIFAR-10 dilatih dan diuji dengan salinan berkas JPG, yang pikselnya sedikit berbeda dari versi biner resmi karena kompresi JPG. Eksperimen terkontrol memakai berkas resmi untuk kedua dataset (dicek dengan MD5 yang dipublikasikan). Agar run bisa dibandingkan gambar demi gambar, dashboard memberi setiap prediksi kunci indeks uji resmi; salinan JPG dipetakan ke indeks itu di [`experiments/splits/cifar10_jpeg_to_official.json`](experiments/splits/cifar10_jpeg_to_official.json), dengan mencocokkan setiap JPG ke citra resmi terdekat (10.000 dari 10.000 satu-satu).
+Sapuan historis CIFAR-10 dilatih dan diuji dengan salinan berkas JPG, yang pikselnya sedikit berbeda dari versi biner resmi karena kompresi JPG. Eksperimen terkontrol memakai berkas resmi untuk kedua dataset (dicek dengan MD5 yang dipublikasikan). Agar run bisa dibandingkan gambar demi gambar, dashboard memberi setiap prediksi kunci indeks uji resmi; salinan JPG dipetakan ke indeks itu di [`experiments/splits/cifar10_jpeg_to_official.json`](../experiments/splits/cifar10_jpeg_to_official.json), dengan mencocokkan setiap JPG ke citra resmi terdekat (10.000 dari 10.000 satu-satu).
 
 Sitasi:
 - Alex Krizhevsky. *Learning Multiple Layers of Features from Tiny Images*. 2009.
@@ -294,14 +294,16 @@ Sitasi:
 │   ├── cnn_optimizers.ipynb    training historis, langkah demi langkah dengan penjelasan
 │   └── model_comparison.ipynb  MLP vs CNN vs EfficientNetV2B0, eksperimen terkontrol di Colab
 ├── results/                    tabel hasil (historis dan terkontrol) dan riwayat training
-├── docs/screenshots/           gambar untuk README ini
-├── CHANGELOG.md                riwayat perubahan per commit (English)
-├── CHANGELOG.id.md             riwayat perubahan per commit (Bahasa Indonesia)
+├── docs/
+│   ├── screenshots/            gambar untuk README ini
+│   ├── README.id.md            README bahasa Indonesia
+│   ├── CHANGELOG.md            riwayat perubahan per commit (English)
+│   └── CHANGELOG.id.md         riwayat perubahan per commit (Bahasa Indonesia)
 ├── LICENSE                     Lisensi MIT untuk kode
 └── requirements.txt
 ```
 
-Lihat [`CHANGELOG.id.md`](CHANGELOG.id.md) ([English](CHANGELOG.md)) untuk riwayat perubahan per commit.
+Lihat [`docs/CHANGELOG.id.md`](CHANGELOG.id.md) ([English](CHANGELOG.md)) untuk riwayat perubahan per commit.
 
 ## Menjalankan sendiri
 
@@ -374,11 +376,11 @@ python src/export_effnet_onnx.py   # butuh checkpoint dan: pip install tf2onnx o
 
 ### Menjalankan eksperimen terkontrol di Colab
 
-[`notebooks/model_comparison.ipynb`](notebooks/model_comparison.ipynb) menjalankan eksperimen terkontrol yang sama dengan GPU Colab: notebook ini meng-clone repositori ini, memuat data resmi dan split tetap, menampilkan tiga model, melatihnya dengan `src/experiments.py`, mengevaluasi pada test set, lalu membandingkan hasil per seed lengkap dengan kurva, cabang EfficientNet, dan confusion matrix. Atur `DATASET`, `STUDY` (`"budget"` atau `"full"`), dan `SEEDS` di sel kode pertama, lalu pakai runtime GPU T4. Colab bisa mengunduh bobot ImageNet resmi, jadi di sana tidak perlu berkas bobot. Di akhir, folder run dibuat zip (tanpa checkpoint) agar bisa dimasukkan ke `experiments/runs/` dan data dashboard diekspor ulang.
+[`notebooks/model_comparison.ipynb`](../notebooks/model_comparison.ipynb) menjalankan eksperimen terkontrol yang sama dengan GPU Colab: notebook ini meng-clone repositori ini, memuat data resmi dan split tetap, menampilkan tiga model, melatihnya dengan `src/experiments.py`, mengevaluasi pada test set, lalu membandingkan hasil per seed lengkap dengan kurva, cabang EfficientNet, dan confusion matrix. Atur `DATASET`, `STUDY` (`"budget"` atau `"full"`), dan `SEEDS` di sel kode pertama, lalu pakai runtime GPU T4. Colab bisa mengunduh bobot ImageNet resmi, jadi di sana tidak perlu berkas bobot. Di akhir, folder run dibuat zip (tanpa checkpoint) agar bisa dimasukkan ke `experiments/runs/` dan data dashboard diekspor ulang.
 
 ### Memakai model hasil latihan
 
-Ke-32 model di balik dashboard ada di [`models/`](models/), disimpan sebagai bobot tanpa state optimizer (sekitar 1 sampai 3 MB per berkas). Setiap model disertai `.history.json` berisi kurva training per epoch, akurasi uji, dan waktu latih.
+Ke-32 model di balik dashboard ada di [`models/`](../models), disimpan sebagai bobot tanpa state optimizer (sekitar 1 sampai 3 MB per berkas). Setiap model disertai `.history.json` berisi kurva training per epoch, akurasi uji, dan waktu latih.
 
 ```python
 import keras
@@ -390,7 +392,7 @@ Input harus diskalakan ke 0–1 dengan bentuk `(N, 32, 32, 3)` untuk CIFAR-10 at
 
 ### Mengikuti lewat notebook
 
-[`notebooks/cnn_optimizers.ipynb`](notebooks/cnn_optimizers.ipynb) menjalankan analisis yang sama langkah demi langkah, dengan penjelasan di setiap langkah: eksplorasi data, membangun model, cek manual jumlah parameter, evaluasi CNN, dan eksperimen optimizer untuk MLP maupun CNN. Atur `DATASET = "cifar10"` atau `"fashion"` di sel kode pertama. Penjelasan utamanya bahasa Inggris, masing-masing dengan terjemahan bahasa Indonesia yang bisa dibuka.
+[`notebooks/cnn_optimizers.ipynb`](../notebooks/cnn_optimizers.ipynb) menjalankan analisis yang sama langkah demi langkah, dengan penjelasan di setiap langkah: eksplorasi data, membangun model, cek manual jumlah parameter, evaluasi CNN, dan eksperimen optimizer untuk MLP maupun CNN. Atur `DATASET = "cifar10"` atau `"fashion"` di sel kode pertama. Penjelasan utamanya bahasa Inggris, masing-masing dengan terjemahan bahasa Indonesia yang bisa dibuka.
 
 Untuk membukanya di Google Colab: **File → Open notebook → GitHub**, tempel URL repositori ini, lalu pilih notebook-nya. Pakai runtime GPU (*Runtime → Change runtime type → T4 GPU*); satu run penuh butuh sekitar 10 menit per dataset.
 
@@ -411,4 +413,4 @@ Febrianggi Caesar Immanuel, Statistika, Universitas Padjadjaran. GitHub: [@Febri
 
 ## Lisensi
 
-Kode di repositori ini dirilis dengan [Lisensi MIT](LICENSE). Data, gambar, dan pustaka dari sumber lain tetap mengikuti lisensi dan ketentuan masing-masing.
+Kode di repositori ini dirilis dengan [Lisensi MIT](../LICENSE). Data, gambar, dan pustaka dari sumber lain tetap mengikuti lisensi dan ketentuan masing-masing.

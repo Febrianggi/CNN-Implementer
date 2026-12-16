@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-14: Add MIT License](#2026-12-14-add-mit-license)
+- [2026-12-16: Manage files location](#2026-12-16-manage-files-location)
+- [`dad3405` (2026-12-14): Add MIT License](#dad3405-2026-12-14-add-mit-license)
 - [`5d05669` (2026-12-12): Report CNN validation and timing at each checkpoint](#5d05669-2026-12-12-report-cnn-validation-and-timing-at-each-checkpoint)
 - [`f7adfef` · 2026-12-08 — Convolution-kernel favicon and cursor](#f7adfef-2026-12-08-convolution-kernel-favicon-and-cursor)
 - [`cf4a147` · 2026-12-07 — Standardize topbar control pill and expand changelogs](#cf4a147-2026-12-07-standardize-topbar-control-pill-and-expand-changelogs)
@@ -29,7 +30,22 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2026-12-14: Add MIT License
+## 2026-12-16: Manage files location
+
+Moved Indonesian README and bilingual changelogs into `docs/` and updated internal relative links across documentation.
+
+### Changed files (6)
+
+- `M` `README.md` — Updated relative links and repository structure
+- `R` `CHANGELOG.id.md` -> `docs/CHANGELOG.id.md` — Moved from `CHANGELOG.id.md` to `docs/CHANGELOG.id.md`
+- `M` `docs/CHANGELOG.id.md` — Backfilled previous commit hash and recorded file reorganization
+- `R` `CHANGELOG.md` -> `docs/CHANGELOG.md` — Moved from `CHANGELOG.md` to `docs/CHANGELOG.md`
+- `M` `docs/CHANGELOG.md` — Backfilled previous commit hash and recorded file reorganization
+- `R` `README.id.md` -> `docs/README.id.md` — Moved from `README.id.md` to `docs/README.id.md`
+
+---
+
+## `dad3405` (2026-12-14): Add MIT License
 
 Added an MIT License for the code, so others may reuse it as long as the copyright notice stays with it. Both READMEs now have a License section, which also says that data, images, and libraries from other sources keep their own terms.
 
