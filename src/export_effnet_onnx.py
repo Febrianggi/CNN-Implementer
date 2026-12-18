@@ -33,17 +33,15 @@ MAX_DISAGREE = 0.001
 
 
 def official_atlas(ds, xte):
-    """The gallery atlas in data.json holds the images the historical sweep was trained on; for CIFAR-10
+    """The gallery atlas referenced by data.json holds the images the historical sweep was trained on; for CIFAR-10
     that was a JPG copy whose pixels differ from the official files. EfficientNet was trained and
     evaluated on the official files, so it gets an atlas of the same 1,000 test images from those
     files. Returns the file name, or None when the existing atlas already equals the official pixels."""
-    import base64
-    import io
     from PIL import Image
     d = json.loads((OUT / ds / "data.json").read_text(encoding="utf-8"))
     ids = json.loads((OUT / ds / "experiments.json").read_text(encoding="utf-8"))["pool_ids"]
     cols, size = d["cols"], xte.shape[1]
-    old = np.array(Image.open(io.BytesIO(base64.b64decode(d["atlas"].split(",", 1)[1]))).convert("RGB"))
+    old = np.array(Image.open(OUT / ds / d["atlas"]).convert("RGB"))
     new = np.zeros_like(old)
     for k, i in enumerate(ids):
         r, c = divmod(k, cols)

@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-16: Manage files location](#2026-12-16-manage-files-location)
+- [2026-12-18: Defer CNN gallery and inference assets](#2026-12-18-defer-cnn-gallery-and-inference-assets)
+- [`8aae0a2` (2026-12-16): Manage files location](#8aae0a2-2026-12-16-manage-files-location)
 - [`dad3405` (2026-12-14): Add MIT License](#dad3405-2026-12-14-add-mit-license)
 - [`5d05669` (2026-12-12): Report CNN validation and timing at each checkpoint](#5d05669-2026-12-12-report-cnn-validation-and-timing-at-each-checkpoint)
 - [`f7adfef` · 2026-12-08 — Convolution-kernel favicon and cursor](#f7adfef-2026-12-08-convolution-kernel-favicon-and-cursor)
@@ -30,7 +31,35 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2026-12-16: Manage files location
+## 2026-12-18: Defer CNN gallery and inference assets
+
+The ranking opens before the gallery or model weights are needed. Both language pages and the offline builder use the same lossless image pixels.
+
+### What changed
+
+- **`dashboard/src/app.js`** Share pending loads, keep active comparisons and release idle ONNX sessions after inference.
+
+<details><summary>Changed files (15)</summary>
+
+- `M` `README.md` — List the separate lossless gallery file.
+- `M` `dashboard/data/cifar10/data.json` — Reference gallery.png instead of embedding Base64.
+- `A` `dashboard/data/cifar10/gallery.png` — Extract the original PNG without re-encoding it.
+- `M` `dashboard/data/fashion/data.json` — Reference gallery.png instead of embedding Base64.
+- `A` `dashboard/data/fashion/gallery.png` — Extract the original PNG without re-encoding it.
+- `M` `dashboard/index.html` — Rebuild the English dashboard from shared sources.
+- `M` `dashboard/index.id.html` — Rebuild the Indonesian dashboard from shared sources.
+- `M` `dashboard/src/app.js` — Share pending loads, keep active comparisons and release idle ONNX sessions after inference.
+- `M` `dashboard/src/build.py` — Embed the PNG again for the offline export.
+- `M` `dashboard/src/lab.js` — Share ONNX session handling for batch predictions.
+- `M` `docs/README.id.md` — List the separate lossless gallery file.
+- `M` `src/export_dashboard.py` — Export the gallery separately from metadata.
+- `M` `src/export_effnet_onnx.py` — Read the PNG when checking the official pixel source.
+- `M` `docs/CHANGELOG.md` — Record the changes and link the previous commit.
+- `M` `docs/CHANGELOG.id.md` — Record the changes and link the previous commit.
+
+</details>
+
+## `8aae0a2` (2026-12-16): Manage files location
 
 Moved Indonesian README and bilingual changelogs into `docs/` and updated internal relative links across documentation.
 

@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-16: Merapikan lokasi berkas](#2026-12-16-merapikan-lokasi-berkas)
+- [2026-12-18: Tunda pemuatan galeri dan inferensi CNN](#2026-12-18-tunda-pemuatan-galeri-dan-inferensi-cnn)
+- [`8aae0a2` (2026-12-16): Merapikan lokasi berkas](#8aae0a2-2026-12-16-merapikan-lokasi-berkas)
 - [`dad3405` (2026-12-14): Menambahkan Lisensi MIT](#dad3405-2026-12-14-menambahkan-lisensi-mit)
 - [`5d05669` (2026-12-12): Melaporkan validasi dan waktu CNN per checkpoint](#5d05669-2026-12-12-melaporkan-validasi-dan-waktu-cnn-per-checkpoint)
 - [`f7adfef` · 2026-12-08 — Favicon dan kursor kernel konvolusi](#f7adfef-2026-12-08-favicon-dan-kursor-kernel-konvolusi)
@@ -30,7 +31,35 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ---
 
-## 2026-12-16: Merapikan lokasi berkas
+## 2026-12-18: Tunda pemuatan galeri dan inferensi CNN
+
+Peringkat tampil sebelum galeri atau bobot model dibutuhkan. Kedua halaman bahasa dan pembangun versi luring menggunakan piksel yang sama.
+
+### Ringkasan perubahan
+
+- **`dashboard/src/app.js`** Gunakan permintaan bersama, pertahankan perbandingan aktif, dan lepaskan sesi ONNX yang menganggur setelah inferensi.
+
+<details><summary>Berkas berubah (15)</summary>
+
+- `M` `README.md` — Cantumkan berkas galeri tanpa kehilangan piksel.
+- `M` `dashboard/data/cifar10/data.json` — Rujuk gallery.png sebagai pengganti Base64 tertanam.
+- `A` `dashboard/data/cifar10/gallery.png` — Ekstrak PNG asli tanpa mengodekan ulang.
+- `M` `dashboard/data/fashion/data.json` — Rujuk gallery.png sebagai pengganti Base64 tertanam.
+- `A` `dashboard/data/fashion/gallery.png` — Ekstrak PNG asli tanpa mengodekan ulang.
+- `M` `dashboard/index.html` — Bangun ulang dasbor Inggris dari sumber bersama.
+- `M` `dashboard/index.id.html` — Bangun ulang dasbor Indonesia dari sumber bersama.
+- `M` `dashboard/src/app.js` — Gunakan permintaan bersama, pertahankan perbandingan aktif, dan lepaskan sesi ONNX yang menganggur setelah inferensi.
+- `M` `dashboard/src/build.py` — Tanamkan kembali PNG pada ekspor luring.
+- `M` `dashboard/src/lab.js` — Bagikan pengelolaan sesi ONNX untuk prediksi kelompok.
+- `M` `docs/README.id.md` — Cantumkan berkas galeri tanpa kehilangan piksel.
+- `M` `src/export_dashboard.py` — Ekspor galeri terpisah dari metadata.
+- `M` `src/export_effnet_onnx.py` — Baca PNG saat memeriksa piksel acuan.
+- `M` `docs/CHANGELOG.md` — Catat perubahan dan tautkan commit sebelumnya.
+- `M` `docs/CHANGELOG.id.md` — Catat perubahan dan tautkan commit sebelumnya.
+
+</details>
+
+## `8aae0a2` (2026-12-16): Merapikan lokasi berkas
 
 Memindahkan README bahasa Indonesia dan catatan perubahan dwibahasa ke folder `docs/` serta memperbarui seluruh tautan relatif di dokumentasi.
 

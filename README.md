@@ -78,7 +78,7 @@ src/train.py           historical sweep:                 dashboard/index.html
   MLP and CNN × 8 optimizers, 10 epochs, seed 42           Network flow: runs the CNN in plain JavaScript
   → models/<dataset>/*.keras                                 from w-cnn-<optimizer>.json (16-bit weights)
 src/export_dashboard.py                                    Test results and comparison:
-  → dashboard/data/<dataset>/data.json, w-*.json             experiments.json  (small index, loaded at start)
+  → dashboard/data/<dataset>/data.json, gallery.png, w-*.json  experiments.json  (small index, loaded at start)
                                                              runs/<run>.json   (one run, loaded when opened:
 src/experiments.py     controlled experiments:                 10,000 predictions keyed by official test ID,
   fixed split, paired seeds, MLP / CNN / EfficientNet           confusion matrix, per-epoch curves)
@@ -277,7 +277,7 @@ Citations:
 │   │                           evaluation), English strings, build.py (also --offline)
 │   └── data/
 │       ├── summary.json        historical MLP vs CNN accuracy for both datasets
-│       └── <dataset>/          data.json, w-<model>-<optimizer>.json (historical sweep),
+│       └── <dataset>/          data.json, gallery.png, w-<model>-<optimizer>.json (historical sweep),
 │                               experiments.json and runs/<run>.json (every run's test predictions)
 ├── experiments/
 │   ├── splits/                 the fixed train/validation split per dataset, and the CIFAR-10 JPG mapping

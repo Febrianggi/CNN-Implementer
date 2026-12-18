@@ -2,7 +2,7 @@
 Export trained models into the static files the dashboard reads.
 
 Reads   models/<dataset>/<model>-<optimizer>.keras and .history.json, for model in {mlp, cnn}
-Writes  dashboard/data/<dataset>/data.json                   gallery images, predictions, confusion matrices, histories
+Writes  dashboard/data/<dataset>/data.json                   gallery metadata, predictions, confusion matrices, histories
         dashboard/data/<dataset>/w-<model>-<optimizer>.json  weights in float16, base64-encoded
         dashboard/data/summary.json                          MLP vs CNN accuracy for every exported dataset
 
@@ -15,7 +15,6 @@ Usage:
 """
 import argparse
 import base64
-import io
 import json
 import os
 import sys
@@ -98,8 +97,7 @@ def main():
     for k, i in enumerate(pool):
         r, c = divmod(k, cols)
         atlas[r * size:(r + 1) * size, c * size:(c + 1) * size] = xte[i]  # grayscale broadcasts to RGB
-    buf = io.BytesIO()
-    Image.fromarray(atlas).save(buf, "PNG", optimize=True)
+    Image.fromarray(atlas).save(out / "gallery.png", "PNG", optimize=True)
 
     models, pool_ok = {}, np.zeros(len(pool))
     for model_key in ["cnn", "mlp"]:
@@ -148,7 +146,7 @@ def main():
         demo.append(max(ks, key=lambda k: (pool_ok[k], adam["pc"][k] if adam["pp"][k] == c else 0)))
 
     data = {"key": args.dataset, "title": info["title"], "shape": list(info["shape"]), "classes": info["classes"],
-            "atlas": "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode(), "cols": cols,
+            "atlas": "gallery.png", "cols": cols,
             "pool": [{"i": int(i), "t": int(yte[i])} for i in pool], "demo": demo,
             "meta": {slug(n): META[n] for n in OPTIMIZERS}, "models": models}
     with open(out / "data.json", "w", encoding="utf-8") as f:

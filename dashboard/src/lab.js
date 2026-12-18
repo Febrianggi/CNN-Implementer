@@ -117,9 +117,9 @@ function prep(src,sw,sh,o){const {H,C}=G();
 async function predictBatch(e,pxs,ds=S.ds){
   if(e.browser){const W=await loadW(e.opt,ds,e.model);return pxs.map(p=>forward(p,W,false).prob);}
   if(isOffline())throw new Error("offline");
-  const sess=await effSession(ds,e.opt),{H,C}=G(),n=pxs.length,sz=H*H*C,x=new Float32Array(n*sz);
+  const {H,C}=G(),n=pxs.length,sz=H*H*C,x=new Float32Array(n*sz);
   pxs.forEach((p,i)=>{for(let j=0;j<sz;j++)x[i*sz+j]=p[j]*255;});
-  const out=await sess.run({[sess.inputNames[0]]:new ort.Tensor("float32",x,[n,H,H,C])}),d=out[sess.outputNames[0]].data;
+  const d=await effPredict(ds,e.opt,x,[n,H,H,C]);
   return [...Array(n)].map((_,i)=>Array.from(d.slice(i*10,i*10+10)));}
 const argmax=a=>{let k=0;for(let i=1;i<a.length;i++)if(a[i]>a[k])k=i;return k;};
 function modelOptions(sel,withNone){sel.innerHTML="";if(withNone){const o=document.createElement("option");o.value="";o.textContent=T.none;sel.append(o);}

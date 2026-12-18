@@ -78,7 +78,7 @@ src/train.py           sapuan historis:                  dashboard/index.html
   MLP dan CNN × 8 optimizer, 10 epoch, seed 42             Alur jaringan: menjalankan CNN dengan JavaScript biasa
   → models/<dataset>/*.keras                                 dari w-cnn-<optimizer>.json (bobot 16-bit)
 src/export_dashboard.py                                    Hasil uji dan perbandingan:
-  → dashboard/data/<dataset>/data.json, w-*.json             experiments.json  (indeks kecil, dimuat di awal)
+  → dashboard/data/<dataset>/data.json, gallery.png, w-*.json  experiments.json  (indeks kecil, dimuat di awal)
                                                              runs/<run>.json   (satu run, dimuat saat dibuka:
 src/experiments.py     eksperimen terkontrol:                  10.000 prediksi dengan ID uji resmi,
   split tetap, seed berpasangan, MLP / CNN / EfficientNet       confusion matrix, kurva per epoch)
@@ -276,7 +276,7 @@ Sitasi:
 │   ├── src/                    sumber halaman: head, CSS, markup, app.js, teks Inggris, build.py; lab.js untuk panel masukan, impor, dan evaluasi
 │   └── data/
 │       ├── summary.json        akurasi MLP vs CNN historis untuk kedua dataset
-│       └── <dataset>/          data.json, w-<model>-<optimizer>.json (sapuan historis),
+│       └── <dataset>/          data.json, gallery.png, w-<model>-<optimizer>.json (sapuan historis),
 │                               experiments.json dan runs/<run>.json (prediksi uji setiap run)
 ├── experiments/
 │   ├── splits/                 split train/validasi tetap per dataset, dan pemetaan JPG CIFAR-10

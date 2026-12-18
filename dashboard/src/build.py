@@ -157,12 +157,16 @@ def build():
 def offline(datasets):
     """One self-contained HTML file per language: the page's fetch() calls for data/... are answered from
     JSON embedded in the page. Nothing about the GitHub Pages build changes."""
-    import json
+    import base64, json
     data = OUT / "data"
     files = {"data/summary.json": (data / "summary.json").read_text(encoding="utf-8")}
     for ds in datasets:
         for f in sorted((data / ds).glob("*.json")) + sorted((data / ds / "runs").glob("*.json")):
-            files[f.relative_to(OUT).as_posix()] = f.read_text(encoding="utf-8")
+            text = f.read_text(encoding="utf-8")
+            if f.name == "data.json":
+                png = (f.parent / "gallery.png").read_bytes()
+                text = text.replace('"gallery.png"', '"data:image/png;base64,' + base64.b64encode(png).decode() + '"')
+            files[f.relative_to(OUT).as_posix()] = text
     blob = json.dumps(files, separators=(",", ":")).replace("</", "<\\/")
     shim = ('<script id="cnn-offline-data" type="application/json">' + blob + "</script>\n<script>window.CNN_OFFLINE=true;(function(){"
             "var F=JSON.parse(document.getElementById('cnn-offline-data').textContent),f=window.fetch.bind(window);"

@@ -26,18 +26,41 @@ function f16(b64){const s=atob(b64),u=new Uint8Array(s.length);for(let i=0;i<s.l
   for(let i=0;i<h.length;i++){const x=h[i],sg=x&0x8000?-1:1,e=(x>>10)&31,f=x&1023;
     o[i]=e===0?sg*f*Math.pow(2,-24):e===31?(f?NaN:sg*Infinity):sg*(1+f/1024)*Math.pow(2,e-15);}
   return o;}
+const weightLoads = new Map();
 async function loadW(slug,ds=S.ds,model=S.model){
+  const key=wk(slug,ds,model);
+  if(WCACHE[key])return WCACHE[key];
+  if(!weightLoads.has(key))weightLoads.set(key,readWeights(slug,ds,model).finally(()=>weightLoads.delete(key)));
+  return weightLoads.get(key);
+}
+async function readWeights(slug,ds,model){
   const key=wk(slug,ds,model);if(WCACHE[key])return WCACHE[key];
   const r=await fetch(`data/${ds}/w-${model}-${slug}.json`);if(!r.ok)throw new Error(r.status);const j=await r.json();
   const L=j.layers.map(l=>({kind:l.kind,w:f16(l.w),b:f16(l.b),shape:l.shape}));
   const W=model==="cnn"?{model,conv1:L[0],conv2:L[1],dense:L[2],output:L[3]}:{model,h1:L[0],h2:L[1],output:L[2]};
-  W.ref=j.ref;WCACHE[key]=W;return W;}
+  W.ref=j.ref;WCACHE[key]=W;
+  // Keep every optimizer of the active comparison together.
+  for(const old of Object.keys(WCACHE)){
+    if(Object.keys(WCACHE).length<=16)break;
+    if(!old.startsWith(S.ds+"/"+S.model+"-") && old!==key)delete WCACHE[old];
+  }
+  return W;}
 async function loadDS(ds){
   if(DSC[ds])return DSC[ds];
   const r=await fetch(`data/${ds}/data.json`);if(!r.ok)throw new Error(r.status);const d=await r.json();
-  const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=d.atlas;});
-  const c=document.createElement("canvas");c.width=img.width;c.height=img.height;const ctx=c.getContext("2d",{willReadFrequently:true});ctx.drawImage(img,0,0);
-  DSC[ds]={D:d,atlasCtx:ctx};return DSC[ds];}
+  return DSC[ds]={D:d,atlasCtx:null};}
+async function loadAtlas(ds){
+  const entry=DSC[ds];
+  if(!entry.image)entry.image=(async()=>{
+    const img=new Image(),source=entry.D.atlas;
+    img.src=source.startsWith("data:")?source:"data/"+ds+"/"+source;
+    await img.decode();
+    const c=document.createElement("canvas");c.width=img.width;c.height=img.height;
+    const ctx=c.getContext("2d",{willReadFrequently:true});ctx.drawImage(img,0,0);
+    return entry.atlasCtx=ctx;
+  })().catch(err=>{delete entry.image;throw err;});
+  return entry.image;
+}
 /* input geometry of the current dataset: 32 → 30 → 15 → 13 → 6 for CIFAR-10, 28 → 26 → 13 → 11 → 5 for Fashion-MNIST */
 function G(){const H=D.shape[0],C=D.shape[2],c1=H-2,p1=Math.floor(c1/2),c2=p1-2,p2=Math.floor(c2/2);return {H,C,c1,p1,c2,p2,flat:p2*p2*64};}
 const CHN=()=>G().C===3?["merah","hijau","biru"]:["abu-abu"];
@@ -132,7 +155,12 @@ function buildStrip(){const st=$("#strip");st.innerHTML="";
 /* ---------- flow ---------- */
 let flowState=null;
 const truthOf=it=>it.kind==="g"?D.pool[it.k].t:it.kind==="x"&&it.truth!=null?it.truth:null;
-function select(it){if(typeof labOnSelect==="function")labOnSelect(it);if(S.model==="effnet"){S.cur={...it,truth:truthOf(it)};S.sel=null;buildStrip();runEff();return;}const W=WCACHE[wk(S.opt)];if(!W)return;
+function select(it){
+  if(!atlasCtx || (S.model!=="effnet"&&!WCACHE[wk(S.opt)])){
+    startInference(it);
+    return;
+  }
+  if(typeof labOnSelect==="function")labOnSelect(it);if(S.model==="effnet"){S.cur={...it,truth:truthOf(it)};S.sel=null;buildStrip();runEff();return;}const W=WCACHE[wk(S.opt)];if(!W)return;
   const truth=truthOf(it);
   S.cur={...it,truth};S.cur.res=forward(curPx(),W);S.sel=null;$("#detail").hidden=true;buildStrip();renderFlow();renderCompare();}
 function pickCh(t,n=8){if(S.chMode==="first")return [...Array(n).keys()];
@@ -311,9 +339,30 @@ function loadOrt(){if(window.ort)return Promise.resolve(window.ort);
 async function effInfo(){if(EFFINFO)return EFFINFO;const r=await fetch("data/effnet_onnx.json");if(!r.ok)throw new Error(r.status);return EFFINFO=await r.json();}
 /* AdamW has no file of its own when its weights are identical to Adam's */
 async function effFile(ds,opt){const i=(await effInfo())[ds][opt];if(!i)throw new Error("no model");return i.same_as?effFile(ds,i.same_as):i.file;}
-async function effSession(ds,opt){const f=await effFile(ds,opt),k=ds+"/"+f;
-  if(!ESESS[k])ESESS[k]=(async()=>{const o=await loadOrt();return o.InferenceSession.create(`data/${ds}/${f}`,{executionProviders:["wasm"]});})().catch(e=>{delete ESESS[k];throw e;});
-  return ESESS[k];}
+let lastUse=0;
+async function effPredict(ds,opt,pixels,shape){
+  const file=await effFile(ds,opt),key=ds+"/"+file;
+  const entry=ESESS[key]??={users:0,session:loadOrt().then(o=>
+    o.InferenceSession.create("data/"+key,{executionProviders:["wasm"]})
+  ).catch(error=>{delete ESESS[key];throw error;})};
+  entry.users++;
+  entry.used=++lastUse;
+  try{
+    const session=await entry.session;
+    entry.done=true;
+    const input=new ort.Tensor("float32",pixels,shape);
+    const outputs=await session.run({[session.inputNames[0]]:input});
+    return outputs[session.outputNames[0]].data.slice();
+  }finally{
+    entry.users--;
+    const idle=Object.keys(ESESS).filter(k=>!ESESS[k].users)
+      .sort((a,b)=>ESESS[b].used-ESESS[a].used);
+    for(const k of idle.slice(2)){
+      const old=ESESS[k];delete ESESS[k];
+      old.session.then(session=>session.release()).catch(console.warn);
+    }
+  }
+}
 /* EfficientNet was trained on the official CIFAR-10 files; the gallery atlas of the historical sweep is a JPG copy,
    so gallery images are read from an atlas of the official pixels when the export provides one */
 const EATL={};
@@ -331,9 +380,8 @@ async function runEff(){if(S.model!=="effnet"||!S.cur)return;const seq=++effSeq,
   if(!ESESS[k]||!ESESS[k].done){panel.classList.add("busy");note.textContent=L.effLoading;}
   let prob;
   try{const px=await effPx(ds);if(seq!==effSeq)return;drawEffImg(px);
-    const sess=await effSession(ds,opt);ESESS[k].done=true;
     const x=new Float32Array(px.length);for(let i=0;i<px.length;i++)x[i]=px[i]*255;   // the model takes pixels 0..255 at the dataset's own size
-    const out=await sess.run({[sess.inputNames[0]]:new ort.Tensor("float32",x,[1,g.H,g.H,g.C])});prob=Array.from(out[sess.outputNames[0]].data);}
+    prob=Array.from(await effPredict(ds,opt,x,[1,g.H,g.H,g.C]));}
   catch(err){if(seq!==effSeq)return;panel.classList.remove("busy");note.classList.add("err");note.textContent=window.CNN_OFFLINE?T.effOffline:L.effErr;$("#effVerdict").innerHTML="";$("#effOut").innerHTML="";return;}
   if(seq!==effSeq||ds!==S.ds||opt!==S.opt)return;
   panel.classList.remove("busy");
@@ -345,21 +393,40 @@ async function runEff(){if(S.model!=="effnet"||!S.cur)return;const seq=++effSeq,
   prob.forEach((p,j)=>{const row=document.createElement("div");row.className="out-row"+(j===top?" top":"")+(j===S.cur.truth?" truth":"");
     row.innerHTML=`<span>${CLS[j]}</span><span class="bar"><i style="width:${(p*100).toFixed(1)}%"></i></span><em>${pct(p)}</em>`;box.append(row);});}
 function drawEffImg(px){const cv=$("#effImg");drawPx(cv,px);}
-let pickSeq=0;
-async function setPick(model,opt){
+let pickSeq=0, inferenceStarted=false;
+async function startInference(input){
+  inferenceStarted=true;
+  await setPick(S.model,S.opt,input);
+}
+async function setPick(model,opt,input){
   const has=(m,o)=>E().some(e=>e.model===m&&e.opt===o);if(!ofModel(model).length)return;
   if(!has(model,opt))opt=has(model,S.opt)?S.opt:has(model,"adam")?"adam":ofModel(model)[0].opt;
   const seq=++pickSeq,modelChanged=model!==S.model;S.model=model;S.opt=opt;
   try{localStorage.setItem("cnn-model",model);localStorage.setItem("cnn-opt",opt);}catch(e){}
   if(S.cmpB===curE().id)S.cmpB="";
   if(modelChanged)resetCompare();
-  renderPick();renderRank();syncFlowMode();syncCmpSelect();S.shown=24;renderGallery();renderTraining();labOnPick();
+  renderPick();renderRank();syncFlowMode();syncCmpSelect();S.shown=24;renderTraining();labOnPick();
   const m=$("#optMsg");m.classList.remove("err");m.textContent="";
-  if(model==="effnet"){if(S.cur)runEff();else select({kind:"g",k:D.demo[9]});return;}
+  if(!inferenceStarted)return;
+  $("#flowWrap").classList.remove("busy");
+  const ds=S.ds;
+  if(!atlasCtx){
+    $("#grid").replaceChildren();$("#strip").replaceChildren();$("#flow").replaceChildren();
+    m.textContent=L.loading;
+    try{
+      const [ctx]=await Promise.all([loadAtlas(ds),model==="effnet"?null:loadW(opt)]);
+      if(seq!==pickSeq||ds!==S.ds)return;
+      atlasCtx=ctx;
+    }catch(err){if(seq===pickSeq){m.textContent=L.runErr;m.classList.add("err");}return;}
+    m.textContent="";
+  }
+  renderGallery();
+  if(model==="effnet"){if(input)select(input);else if(S.cur)runEff();else select({kind:"g",k:D.demo[9]});return;}
   if(!WCACHE[wk(opt)]){m.textContent=L.loadingW(label(curE()));$("#flowWrap").classList.add("busy");}
   try{await loadW(opt);}catch(e){if(seq!==pickSeq)return;$("#flowWrap").classList.remove("busy");m.classList.add("err");m.textContent=L.wErr(label(curE()));return;}
   if(seq!==pickSeq)return;
   $("#flowWrap").classList.remove("busy");m.textContent="";
+  if(input){select(input);return;}
   if(S.cur){S.cur.res=forward(curPx(),WCACHE[wk(opt)]);closeDetail();buildStrip();renderFlow();renderCompare();}
   else select({kind:"g",k:D.demo[9]});}
 
@@ -385,7 +452,7 @@ const agreeOf=(a,b)=>a&&b?"both":a?"onlyA":b?"onlyB":"none";
 /* ground truth for all 10,000 test images by official index (the gallery pool only covers 1,000) */
 function yTrue(){const X=EXPC[S.ds];return X.y||(X.y=u8(X.labels));}
 let galSeq=0;
-async function renderGallery(){const sum=$("#summary"),g=$("#grid");
+async function renderGallery(){if(!atlasCtx)return;const sum=$("#summary"),g=$("#grid");
   const seq=++galSeq,ds=S.ds,a=curE(),b=S.cmpB?E().find(e=>e.id===S.cmpB):null;
   let A,B=null;
   if(!RUNC[ds+"/"+a.key]||(b&&!RUNC[ds+"/"+b.key]))sum.textContent=L.loading;
@@ -549,7 +616,7 @@ async function setDataset(ds){if(ds===S.ds)return;const seq=++dsSeq,m=$("#optMsg
   const title=ds==="fashion"?"Fashion-MNIST":"CIFAR-10";
   document.querySelectorAll("[data-ds]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ds===ds?"true":"false"));
   m.textContent=L.loadingDs(title);$("#flowWrap").classList.add("busy");
-  let c;try{[c]=await Promise.all([loadDS(ds),loadExp(ds),S.model==="effnet"?null:loadW(S.opt,ds)]);}catch(e){if(seq!==dsSeq)return;$("#flowWrap").classList.remove("busy");
+  let c;try{[c]=await Promise.all([loadDS(ds),loadExp(ds)]);if(inferenceStarted)await loadAtlas(ds);}catch(e){if(seq!==dsSeq)return;$("#flowWrap").classList.remove("busy");
     m.classList.add("err");m.textContent=L.dsErr(title);document.querySelectorAll("[data-ds]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ds===S.ds?"true":"false"));return;}
   if(seq!==dsSeq)return;
   S.ds=ds;D=c.D;atlasCtx=c.atlasCtx;CLS=D.classes;try{localStorage.setItem("cnn-dataset",ds);}catch(e){}
@@ -561,7 +628,7 @@ async function setDataset(ds){if(ds===S.ds)return;const seq=++dsSeq,m=$("#optMsg
   if(S.cmpAll){S.cmpAll=false;resetCompare();}
   labOnDataset();S.cur=null;
   await setPick(S.model,S.opt);
-  if(!S.cur)select({kind:"g",k:D.demo[9]});}
+}
 document.querySelectorAll("[data-ds]").forEach(b=>b.onclick=()=>setDataset(b.dataset.ds));
 
 /* ---------- sidebar: open by default on desktop, a drawer on mobile ---------- */
@@ -595,7 +662,7 @@ MQ.addEventListener("change",initSidebar);
 function setRamp(){$("#ramp").style.background=`linear-gradient(90deg,${css("--map0")},${css("--map1")},${css("--map2")})`;}
 function setTheme(t){document.documentElement.dataset.theme=t;const b=$("#themeBtn");b.setAttribute("aria-pressed",t==="dark"?"true":"false");b.setAttribute("aria-label",LANG==="en"?(t==="dark"?"Light mode":"Dark mode"):(t==="dark"?"Mode terang":"Mode gelap"));
   try{localStorage.setItem("cnn-theme",t);}catch(e){}setRamp();
-  if(D&&ENTC[S.ds]){buildStrip();renderFlow();renderTraining();renderGallery();renderCompare();labOnTheme();}}
+  if(D&&ENTC[S.ds]){if(atlasCtx)buildStrip();renderFlow();renderTraining();renderGallery();renderCompare();labOnTheme();}}
 $("#themeBtn").onclick=()=>{const b=$("#themeBtn");setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");b.classList.remove("is-animating");void b.offsetWidth;b.classList.add("is-animating");};
 document.querySelectorAll(".flow-bar .seg button").forEach(b=>b.onclick=()=>{S.chMode=b.dataset.ch;
   document.querySelectorAll(".flow-bar .seg button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));closeDetail();renderFlow();});
@@ -636,7 +703,6 @@ document.addEventListener("drop",ev=>{if(!hasFiles(ev))return;ev.preventDefault(
     try{const mm=localStorage.getItem("cnn-model"),oo=localStorage.getItem("cnn-opt");if(MODELS.includes(mm))S.model=mm;if(oo)S.opt=oo;}catch(e){}
     S.ds=d;const [c]=await Promise.all([loadDS(d),loadExp(d)]);D=c.D;atlasCtx=c.atlasCtx;CLS=D.classes;buildEntries(d);
     if(!curE()){S.model="cnn";S.opt="adam";}
-    if(S.model!=="effnet")await loadW(S.opt,d);
     try{const r=await fetch("data/summary.json");if(r.ok)SUMMARY=await r.json();}catch(e){}
   }catch(e){const b=$("#boot");b.classList.add("err");b.textContent="Data model gagal dimuat. Muat ulang halaman. Kalau masih gagal, berkas data tidak ada di samping halaman ini, atau halaman dibuka langsung sebagai berkas lokal, bukan lewat web server.";return;}
   $("#boot").remove();SECS.forEach(id=>{$("#"+id).hidden=false;});
@@ -644,5 +710,13 @@ document.addEventListener("drop",ev=>{if(!hasFiles(ev))return;ev.preventDefault(
   labInit();
   await setPick(S.model,S.opt);
   syncNav();
+  // Keep the accuracy ranking independent of image decoding and inference.
+  const nearFlow=new IntersectionObserver(entries=>{
+    if(!entries.some(e=>e.isIntersecting))return;
+    nearFlow.disconnect();
+    if(!inferenceStarted)startInference();
+  });
+  for(const id of ["alur","hasil"])nearFlow.observe(document.getElementById(id));
+  $("#alur").addEventListener("focusin",()=>{if(!inferenceStarted)startInference();});
   window.__ready=true;
 })();
